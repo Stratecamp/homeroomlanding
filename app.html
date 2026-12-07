@@ -153,7 +153,7 @@
 <meta property="og:image" content="https://homeroomforfamily.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="homeroom — a family week view with dinners, chores and a Wins Wall card reading Josiah got a 3.87">
+<meta property="og:image:alt" content="homeroom, the family command center: a phone showing today for one family, color-coded by person, with an unanswered Who&rsquo;s got it?">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The homeroom app — early access">
 <meta name="twitter:description" content="Not a nicer calendar. Dinners with a cook's name on them, chores that rotate themselves, and a kitchen wall everyone reads.">
@@ -286,15 +286,15 @@
 
 <script>
 // ---------- interactive week ----------
-const M={all:{n:'Everyone',c:'#3E4A40',i:'✦'},e:{n:'Endia',c:'#2F6661',i:'E'},d:{n:'David',c:'#D9472B',i:'D'},
- n:{n:'Nia',c:'#DC9A27',i:'N'},z:{n:'Zoë',c:'#E78A9B',i:'Z'},j:{n:'Josiah',c:'#7A8B5C',i:'J'},
- c:{n:'Chase',c:'#5E8CA7',i:'C'},ch:{n:'Charli',c:'#9B6B9E',i:'C'},p:{n:'Phineas',c:'#B5803F',i:'🐾'}};
+const M={all:{n:'Everyone',c:'#3E4A40',i:'✦'},e:{n:'Dani',c:'#2F6661',i:'D'},d:{n:'Marcus',c:'#D9472B',i:'M'},
+ n:{n:'Nina',c:'#DC9A27',i:'N'},z:{n:'Iris',c:'#E78A9B',i:'I'},j:{n:'Jordan',c:'#7A8B5C',i:'J'},
+ c:{n:'Theo',c:'#5E8CA7',i:'T'},ch:{n:'Grandma Rose',c:'#9B6B9E',i:'R'},p:{n:'Pepper',c:'#B5803F',i:'🐾'}};
 const WEEK=[
- {d:'Mon',ev:[['n','Soccer 5:30'],['e','Client call 2:00'],['c','Reading log'],['p','Walk · Josiah']],din:['Taco night','cook: David']},
- {d:'Tue',ev:[['z','Dance 4:15'],['j','Piano 5:00'],['p','Nail trim 3:30 💅'],['d','Gym 6a']],din:['Sheet-pan chicken','cook: Nia']},
- {d:'Wed',ev:[['fam','Family walk 🚶'],['ch','Art club'],['e','Orders lock 8p ⏰']],din:['Hidden-veg pasta','cook: Endia']},
- {d:'Thu',ev:[['n','Ortho 7:45a'],['c','Swim 4:00'],['j','Book report due'],['p','Walk · Chase']],din:['Fried-rice-anything','cook: David']},
- {d:'Fri',ev:[['fam','Movie night 🍿'],['z','Sleepover 6:00'],['p','Bath day 🛁']],din:['Kid-pick pizza 🍕','picked: Josiah (streak!)']}
+ {d:'Mon',ev:[['n','Soccer 5:30'],['e','Client call 2:00'],['c','Reading log'],['p','Walk · Jordan']],din:['Taco night','cook: Marcus']},
+ {d:'Tue',ev:[['z','Dance 4:15'],['j','Piano 5:00'],['p','Nail trim 3:30 💅'],['d','Gym 6a']],din:['Sheet-pan chicken','cook: Nina']},
+ {d:'Wed',ev:[['fam','Family walk 🚶'],['ch','Art club'],['e','Orders lock 8p ⏰']],din:['Hidden-veg pasta','cook: Dani']},
+ {d:'Thu',ev:[['n','Ortho 7:45a'],['c','Swim 4:00'],['j','Book report due'],['p','Walk · Theo']],din:['Fried-rice-anything','cook: Marcus']},
+ {d:'Fri',ev:[['fam','Movie night 🍿'],['z','Sleepover 6:00'],['p','Bath day 🛁']],din:['Kid-pick pizza 🍕','picked: Jordan (streak!)']}
 ];
 let sel='all';
 function chips(){
