@@ -210,8 +210,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:10px}
   // Every tag the press push uses on day one. An unknown tag is not trusted
   // through to a store URL: it falls back, because this value is read from a
   // query string that anyone can type.
+  // The press tags, plus the ones the site's own buttons send. Without
+  // 'sticky' in here the landing page's own download button would be
+  // reported as press-page, which would quietly overstate the press push.
   var TAGS = ['dc-tv','clt-tv','molette','black-business','parenting',
-              'threads','creators','swap','press-page'];
+              'threads','creators','swap','press-page','sticky','site'];
   var FALLBACK = 'press-page';
 
   function campaign() {

@@ -176,6 +176,12 @@ button{font:inherit;color:inherit}
 .hero-ctas{margin-top:36px;display:flex;justify-content:center;align-items:center;
   gap:12px 24px;flex-wrap:wrap}
 .fineprint{margin:14px auto 0;max-width:620px;font-size:13px;color:var(--soft)}
+/* Hero sits on paper, so both badges use their black artwork and need no
+   plate. 16px of gap clears the quarter-of-height rule at 45px. */
+.hero-stores{margin-top:24px;display:flex;justify-content:center;align-items:center;
+  gap:16px;flex-wrap:wrap}
+.hero-stores .badge-link img{height:45px;width:auto;display:block}
+@media (max-width:420px){.hero-stores .badge-link img{height:42px}}
 
 /* ---------- hero device composition ---------- */
 .stage{position:relative;max-width:var(--page);margin:clamp(48px,7vw,88px) auto 0;
@@ -588,13 +594,22 @@ button{font:inherit;color:inherit}
 .install-band h2{font-size:clamp(32px,4.4vw,54px);line-height:1.05;font-weight:600;
   letter-spacing:-.04em;color:var(--on-night)}
 .install-band p{margin-top:18px;max-width:46ch;font-size:17.5px;line-height:1.55;color:var(--night-muted)}
-.get{margin-top:30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.get{margin-top:30px}
+/* The plate carries both badges. gap and padding are both comfortably past
+   the quarter-of-badge-height clear space Google asks for at 48px, and the
+   plate is a surface, not a button, so neither badge sits inside one. */
+.get-plate{display:inline-flex;align-items:center;gap:20px;flex-wrap:wrap;
+  background:var(--paper);border-radius:20px;padding:16px 22px}
 .badge-link{display:inline-block;line-height:0;border-radius:10px;
   transition:transform 200ms var(--ease),opacity 200ms var(--ease)}
-.badge-link img{display:block;height:56px;width:auto}
+.badge-link img{display:block;height:48px;width:auto}
 @media (hover:hover){.badge-link:hover{transform:translateY(-2px);opacity:.9}}
-.get .or{font-size:15px;color:var(--night-muted)}
-.get .or a{color:var(--on-night);text-decoration:underline;text-underline-offset:3px}
+.get-note{margin-top:16px;font-size:15px;line-height:1.55;color:var(--night-muted)}
+.get-note a{color:var(--on-night);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:420px){
+  .get-plate{gap:14px;padding:14px 16px}
+  .badge-link img{height:44px}
+}
 /* family-device.webp is tonight.webp cropped to the phone alone. The full
    shot is a marketing mockup carrying its own headline, which competed
    with this band's. Clipped so the device bleeds off the bottom edge:
@@ -602,10 +617,12 @@ button{font:inherit;color:inherit}
 .install-art{align-self:end;min-width:0;overflow:hidden;max-height:min(440px,52vw)}
 .install-art img{display:block;width:100%;height:auto;border-radius:18px 18px 0 0}
 
-/* Before approval: no badge, no App Store claim, browser link becomes the button. */
-.install[data-store="pending"] .badge-link{display:none}
-.install[data-store="pending"] .get .or{font-size:inherit;color:inherit}
-.install[data-store="pending"] .get .or a{display:inline-flex;align-items:center;height:54px;
+/* Before approval: no badge, no store claim, browser link becomes the button.
+   Dead while the app is live on both stores, kept because it costs nothing
+   and it is the switch to flip if a listing ever has to come down. */
+.install[data-store="pending"] .get-plate{display:none}
+.install[data-store="pending"] .get-note{font-size:inherit;color:inherit}
+.install[data-store="pending"] .get-note a{display:inline-flex;align-items:center;height:54px;
   padding:0 26px;border-radius:999px;background:var(--on-night);color:var(--ink);
   font-size:17px;font-weight:600;text-decoration:none}
 
@@ -800,6 +817,23 @@ body.pop-open .sticky{transform:translateY(160%)!important}
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
   <p class="fineprint js-fine"></p>
+
+  <!-- Store badges above the fold. The hero's primary button opens the web
+       app, which is the right default on a laptop and the wrong one on a
+       phone, where the thing somebody is looking for is their own app store.
+       Putting both here means neither path has to be hunted for, and it is
+       the one place every visitor sees. Each badge links to its own store,
+       never through a router: an Apple badge that could land on Google Play
+       would be wrong, and Google's terms ask that its badge link to Google
+       Play. -->
+  <div class="hero-stores">
+    <a class="badge-link" href="https://apps.apple.com/us/app/id6827345668" aria-label="Download homeroom on the App Store">
+      <img src="appstore-badge-black.svg" alt="Download on the App Store" width="135" height="45">
+    </a>
+    <a class="badge-link" href="https://play.google.com/store/apps/details?id=com.homeroomforfamily.app" aria-label="Get homeroom on Google Play">
+      <img src="googleplay-badge.png" alt="Get it on Google Play" width="152" height="45">
+    </a>
+  </div>
 
   <!-- device composition -->
   <div class="stage">
@@ -1286,11 +1320,24 @@ body.pop-open .sticky{transform:translateY(160%)!important}
         <span class="kicker" style="color:var(--night-muted)">GET THE APP</span>
         <h2 style="margin-top:14px" class="balance">Tonight, everyone knows who&rsquo;s got what.</h2>
         <p>Download it, name your household, and text one link to the people you live with. They tap their name and they&rsquo;re in. For the kids, that&rsquo;s the whole setup.</p>
+        <!-- Both badges sit on a light plate rather than straight on the band.
+             Apple ships a white badge for dark grounds and Google does not, so
+             putting them both on the band would mean one bright pill next to
+             one that nearly vanishes at #0B0D0C. A plate lets both use their
+             official artwork, unaltered, at the same height. The padding and
+             the gap are both above the quarter-of-badge-height clear space
+             Google's guidance asks for. -->
         <div class="get">
-          <a class="badge-link" href="https://apps.apple.com/us/app/id6827345668" aria-label="Download homeroom on the App Store">
-            <img src="appstore-badge-white.svg" alt="Download on the App Store" width="120" height="40">
-          </a>
-          <span class="or">Or <a href="https://app.homeroomforfamily.com">start in your browser</a></span>
+          <div class="get-plate">
+            <a class="badge-link" href="https://apps.apple.com/us/app/id6827345668" aria-label="Download homeroom on the App Store">
+              <img src="appstore-badge-black.svg" alt="Download on the App Store" width="144" height="48">
+            </a>
+            <a class="badge-link" href="https://play.google.com/store/apps/details?id=com.homeroomforfamily.app" aria-label="Get homeroom on Google Play">
+              <img src="googleplay-badge.png" alt="Get it on Google Play" width="162" height="48">
+            </a>
+          </div>
+          <p class="get-note">Free for 7 days on iPhone, iPad and Android. No card needed.<br>
+            Or <a href="https://app.homeroomforfamily.com">start in your browser</a>.</p>
         </div>
       </div>
       <div class="install-art">
@@ -1536,7 +1583,13 @@ body.pop-open .sticky{transform:translateY(160%)!important}
 </div>
 <button class="pop-again" id="pop-again" aria-label="Show another moment from a homeroom house" title="More from the homeroom house">&#10024;</button>
 
-<div class="sticky" id="sticky"><a class="btn js-start" href="https://app.homeroomforfamily.com">Start your free trial</a></div>
+<!-- The sticky bar is phone only and it used to open the web app. On a phone
+     that is the long way round: sign up in a browser, then find the app later.
+     It now goes to /get, which reads the user agent and lands on the right
+     store in one tap. The label is set by the same check, so nobody has to
+     work out which store is theirs. Tagged c=sticky so this button can be
+     told apart from the press page in store campaign reporting. -->
+<div class="sticky" id="sticky"><a class="btn" id="sticky-get" href="/get?c=sticky">Download homeroom free</a></div>
 
 <script>
 (function () {
@@ -2075,6 +2128,27 @@ body.pop-open .sticky{transform:translateY(160%)!important}
   setTimeout(firstPop, 25000);
 
   // ── Mobile sticky CTA ────────────────────────────────────
+  // Name the store before the tap. "Download for iPhone" asks for less
+  // thought than "Download homeroom free", and /get does the routing either
+  // way, so this only ever makes the label more specific, never wrong. The
+  // plain label stays for anything we cannot identify.
+  //
+  // iPadOS reports itself as a Mac, so the Mac branch checks for a touch
+  // screen before believing it. A real Mac keeps the generic label, which is
+  // correct: it cannot install either app, and /get shows it both badges.
+  var stickyGet = $('sticky-get');
+  if (stickyGet) {
+    var sua = navigator.userAgent || '';
+    if (/iPad/.test(sua) ||
+        (/Macintosh/.test(sua) && typeof document.ontouchend !== 'undefined')) {
+      stickyGet.textContent = 'Download for iPad';
+    } else if (/iPhone|iPod/.test(sua)) {
+      stickyGet.textContent = 'Download for iPhone';
+    } else if (/Android/.test(sua) && !/Windows Phone/.test(sua)) {
+      stickyGet.textContent = 'Download for Android';
+    }
+  }
+
   var sticky = $('sticky');
   if ('IntersectionObserver' in window && stage) {
     new IntersectionObserver(function (es) {
