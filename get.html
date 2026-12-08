@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get homeroom</title>
+<meta name="description" content="homeroom for family on the App Store and Google Play. One subscription for the whole household.">
+<meta name="theme-color" content="#FCFAF4">
+<meta name="robots" content="noindex">
+
+<meta property="og:title" content="Get homeroom">
+<meta property="og:description" content="homeroom for family on the App Store and Google Play. One subscription for the whole household.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://homeroomforfamily.com/get">
+<meta property="og:image" content="https://homeroomforfamily.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="homeroom for family">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://homeroomforfamily.com/og-image.png">
+<link rel="canonical" href="https://homeroomforfamily.com/get">
+
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="icon" href="/favicon-16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!--
+  /get  ·  one link for every pitch, post and reply.
+
+  noindex is deliberate. This is a router, not a page anyone should land on
+  from a search. /press and / are the pages that should rank.
+
+  The redirect is client side because the site is static: wrangler.jsonc
+  serves this repo as assets with no Functions, so there is no server here to
+  read a user agent. That has one consequence worth stating plainly: with
+  JavaScript off, nobody is redirected. So the badges below are real HTML with
+  real hrefs already in them, not something the script writes. Script off is a
+  slightly longer route to the same two stores, never a dead end.
+-->
+
+<style>
+/* Self-hosted, so this page makes no request to a third party. Same three
+   faces and the same paths as the rest of the site. */
+@font-face{
+  font-family:'Geist';src:url('/fonts/Geist-Variable.woff2') format('woff2-variations');
+  font-weight:100 900;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'Fredoka';src:url('/fonts/Fredoka-wordmark.ttf') format('truetype-variations');
+  font-weight:700;font-style:normal;font-display:swap;
+}
+
+:root{
+  --paper:#FCFAF4; --card:#FFFFFF; --sunk:#F8F5EC;
+  --ink:#111412; --body:#3A403C; --muted:#5E655F; --soft:#676E66;
+  --line:#ECE9E4; --line-2:#E7E4DF; --line-3:#E2DED8;
+  --teal:#2F6661; --action:#C63F22;
+  --radius-lg:22px; --radius-sm:12px;
+  --lift:0 24px 60px -20px rgba(17,20,18,.35);
+  --page:820px;
+
+  /* Measured from the real artwork rather than guessed. Apple's SVG is
+     119.66 x 40 and Google's official PNG is 478 x 142, and both include
+     their own frame, so equal height is equal visual height. That is the
+     rule Google's badge guidance asks for. Widths follow from the ratios:
+     Apple 2.99, Google 3.37. */
+  --badge-h:52px;
+}
+
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{
+  margin:0;background:var(--paper);color:var(--body);
+  font-family:'Geist',system-ui,-apple-system,sans-serif;
+  font-size:17px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--action)}
+.wrap{max-width:var(--page);margin:0 auto;padding:0 20px}
+
+.nav{border-bottom:1px solid var(--line);background:var(--paper)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;
+  gap:16px;height:68px}
+.wordmark{font-family:'Fredoka',ui-rounded,system-ui,sans-serif;font-weight:700;
+  font-size:26px;letter-spacing:-.01em;text-decoration:none;line-height:1}
+.nav .back{font-size:15px;color:var(--muted);text-decoration:none}
+.nav .back:hover{color:var(--action);text-decoration:underline}
+
+main{padding:64px 0 88px;text-align:center}
+h1{font-size:clamp(34px,5.4vw,50px);line-height:1.06;letter-spacing:-.035em;
+  color:var(--ink);margin:0;font-weight:600}
+.lede{font-size:19px;color:var(--body);margin:18px auto 0;max-width:40ch}
+
+.stores{
+  margin:40px auto 0;background:var(--card);border:1px solid var(--line-2);
+  border-radius:var(--radius-lg);padding:34px 28px;box-shadow:var(--lift);
+  max-width:620px;
+}
+/* Google's badge guidance asks for clear space of a quarter of the badge
+   height on every side. The gap and the padding here are both above that at
+   the sizes set in :root. Neither badge sits inside another button, which is
+   the other rule that is easy to break by accident. */
+.badges{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:20px}
+.badges a{display:inline-flex;align-items:center;line-height:0;
+  border-radius:10px}
+.badges a:focus-visible{outline:2px solid var(--action);outline-offset:4px}
+.badges img{display:block;width:auto}
+.badges img{height:var(--badge-h)}
+
+.qr{display:flex;flex-wrap:wrap;justify-content:center;gap:34px;
+  margin:30px 0 0;padding:26px 0 0;border-top:1px solid var(--line)}
+.qr figure{margin:0;width:150px}
+.qr img{width:136px;height:136px;display:block;margin:0 auto;
+  background:var(--sunk);border-radius:var(--radius-sm)}
+.qr figcaption{font-size:13px;color:var(--soft);margin-top:10px}
+
+.tm{margin:34px auto 0;max-width:52ch;font-size:12.5px;line-height:1.5;
+  color:var(--soft)}
+
+footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:10px}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:14px}
+.foot .links{display:flex;flex-wrap:wrap;gap:16px;font-size:14px}
+.foot a{color:var(--muted);text-decoration:none}
+.foot a:hover{color:var(--action);text-decoration:underline}
+.foot .c{color:var(--soft);font-size:13px}
+
+/* Preview only. Delete this block and the banner markup before this ships.
+   The build brief is explicit that no CONFIRM placeholder may be visible on
+   the live page. */
+.confirm{background:#FFF4E5;border:1px solid #E8C98A;border-radius:12px;
+  padding:16px 18px;margin:22px auto 0;max-width:620px;text-align:left;
+  font-size:14px;line-height:1.5;color:#6B4E12}
+.confirm b{display:block;margin-bottom:6px;color:#4A360A}
+.confirm li{margin:4px 0}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="/" class="wordmark" aria-label="homeroom, home"><span style="color:#2F6661">h</span><span style="color:#D9472B">o</span><span style="color:#DC9A27">m</span><span style="color:#E78A9B">e</span><span style="color:#3E4A40">r</span><span style="color:#2F6661">o</span><span style="color:#D9472B">o</span><span style="color:#DC9A27">m</span></a>
+    <a class="back" href="/">Back to homeroomforfamily.com</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <h1>Get homeroom</h1>
+  <p class="lede">The whole week in one place, for everyone in the house. Free for 7 days.</p>
+
+  <div class="stores">
+    <div class="badges">
+      <a class="apple" id="apple" href="https://apps.apple.com/us/app/id6827345668">
+        <img src="/appstore-badge-black.svg" alt="Download on the App Store" width="156" height="52">
+      </a>
+      <a class="google" id="google" href="https://play.google.com/store/apps/details?id=com.homeroomforfamily.app">
+        <img src="/googleplay-badge.png" alt="Get it on Google Play" width="175" height="52">
+      </a>
+    </div>
+
+    <!--
+      The two QR codes belong here, at /qr-appstore.png and /qr-googleplay.png,
+      with the .qr styles below already written for them. They are not in yet:
+      they could not be generated in the session that built this page, and a QR
+      nobody has scanned and confirmed should not go on a page the press uses.
+      Drop the two files in and restore this block:
+
+        <div class="qr">
+          <figure><img src="/qr-appstore.png" alt="QR code linking to homeroom
+            on the App Store"><figcaption>Scan for iPhone and iPad</figcaption></figure>
+          <figure><img src="/qr-googleplay.png" alt="QR code linking to homeroom
+            on Google Play"><figcaption>Scan for Android</figcaption></figure>
+        </div>
+    -->
+  </div>
+
+  <p class="tm">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="wordmark"><span style="color:#2F6661">h</span><span style="color:#D9472B">o</span><span style="color:#DC9A27">m</span><span style="color:#E78A9B">e</span><span style="color:#3E4A40">r</span><span style="color:#2F6661">o</span><span style="color:#D9472B">o</span><span style="color:#DC9A27">m</span></span>
+    <div class="links">
+      <a href="/">Home</a>
+      <a href="/press">Press</a>
+      <a href="/support">Support</a>
+      <a href="https://app.homeroomforfamily.com">Sign in</a>
+      <span class="c">&copy; 2026 Homeroom HQ &middot; Homeroom for Family, LLC</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var APP_ID   = '6827345668';
+  var PACKAGE  = 'com.homeroomforfamily.app';
+
+  // [CONFIRM] From App Store Connect: Analytics, Acquisition, Campaigns.
+  // Left empty on purpose. Apple ignores ct without a valid pt, and a wrong
+  // token is worse than none because the link still looks fine while the
+  // campaign never appears. Empty means the Apple link ships clean.
+  var PROVIDER_TOKEN = '';
+
+  // Every tag the press push uses on day one. An unknown tag is not trusted
+  // through to a store URL: it falls back, because this value is read from a
+  // query string that anyone can type.
+  var TAGS = ['dc-tv','clt-tv','molette','black-business','parenting',
+              'threads','creators','swap','press-page'];
+  var FALLBACK = 'press-page';
+
+  function campaign() {
+    var m = /[?&]c=([^&#]*)/.exec(window.location.search);
+    if (!m) return FALLBACK;
+    var c = decodeURIComponent(m[1]).toLowerCase().trim();
+    return TAGS.indexOf(c) === -1 ? FALLBACK : c;
+  }
+
+  function appleURL(c) {
+    var u = 'https://apps.apple.com/us/app/id' + APP_ID;
+    if (PROVIDER_TOKEN) {
+      u += '?pt=' + encodeURIComponent(PROVIDER_TOKEN) +
+           '&ct=' + encodeURIComponent(c) + '&mt=8';
+    }
+    return u;
+  }
+
+  // Play takes one referrer value, itself URL encoded, holding an encoded
+  // query string. Hence the double encoding: encodeURIComponent over a string
+  // that already contains %3D and %26.
+  function playURL(c) {
+    var referrer = 'utm_source=' + c +
+                   '&utm_medium=press' +
+                   '&utm_campaign=christmas-2026';
+    return 'https://play.google.com/store/apps/details?id=' + PACKAGE +
+           '&referrer=' + encodeURIComponent(referrer);
+  }
+
+  var c = campaign();
+  var apple = appleURL(c);
+  var play  = playURL(c);
+
+  var a = document.getElementById('apple');
+  var g = document.getElementById('google');
+  if (a) a.href = apple;
+  if (g) g.href = play;
+
+  // iPadOS reports itself as a Mac, so the Mac branch has to ask whether the
+  // thing has a touch screen before believing it. A real Mac goes to the
+  // badges, which is correct: it cannot install either app.
+  var ua = navigator.userAgent || '';
+  var iOS = /iPhone|iPod/.test(ua) ||
+            /iPad/.test(ua) ||
+            (/Macintosh/.test(ua) && typeof document.ontouchend !== 'undefined');
+  var android = /Android/.test(ua) && !/Windows Phone/.test(ua);
+
+  // replace, not assign: the back button should return to wherever they came
+  // from, not to this page, which would bounce them straight back out.
+  if (iOS)          window.location.replace(apple);
+  else if (android) window.location.replace(play);
+})();
+</script>
+
+</body>
+</html>
