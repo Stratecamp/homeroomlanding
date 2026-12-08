@@ -1369,18 +1369,25 @@ body.pop-open .sticky{transform:translateY(160%)!important}
       <div style="flex:1 1 420px;min-width:0">
         <span class="kicker">PRICING</span>
         <h2 style="margin-top:12px" class="balance">One plan. The whole house.</h2>
-        <p>About <b class="js-permo">$8</b> a month covers every person, every phone, every computer, and the kitchen display. Cancel anytime.</p>
+        <!-- No per-month figure here. "About $8 a month" is the yearly plan
+             divided by twelve, and standing on its own above a toggle that
+             can read $12.99 it invites exactly the wrong conclusion. The
+             drive-thru line is true on both plans, and for a house this size
+             it is true by a wide margin. -->
+        <p>One subscription covers every person, every phone, every computer, and the kitchen display. It costs less than one drive-thru dinner for the family. Cancel anytime.</p>
       </div>
 
       <div class="plan">
         <div class="toggle" role="group" aria-label="Billing period">
-          <button data-plan="monthly" aria-pressed="false">Monthly</button>
-          <button data-plan="annual" aria-pressed="true">Yearly</button>
+          <button data-plan="monthly" aria-pressed="true">Monthly</button>
+          <button data-plan="annual" aria-pressed="false">Yearly</button>
         </div>
         <div>
-          <div class="amount"><span class="n" id="amt">$99</span><span class="per" id="per">/year</span></div>
+          <!-- Static values match the monthly default, so the card does not
+               flash $99/year for a frame before the script runs. -->
+          <div class="amount"><span class="n" id="amt">$12.99</span><span class="per" id="per">/month</span></div>
           <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <span class="save" id="save">Save $45 a year</span>
+            <span class="save" id="save" style="display:none">Save $56.88 a year</span>
             <span class="save" style="background:rgba(47,102,97,.12);color:#1F4A46"><span class="js-trial-days">7</span>&nbsp;days free</span>
           </div>
           <div style="margin-top:8px;font-size:14px;color:#5E655F" id="permo"></div>
@@ -1671,7 +1678,6 @@ body.pop-open .sticky{transform:translateY(160%)!important}
 
   // ── Pricing ──────────────────────────────────────────────
   var fmt = function (n) { return '$' + (Number.isInteger(n) ? n : n.toFixed(2)); };
-  var perMonth = function () { return '$' + Math.round(CONFIG.annual / 12); };
 
   function setPlan(plan) {
     all('.toggle button').forEach(function (b) {
@@ -1683,9 +1689,12 @@ body.pop-open .sticky{transform:translateY(160%)!important}
     var s = $('save');
     s.textContent = 'Save ' + fmt(save) + ' a year';
     s.style.display = (plan === 'annual' && save > 0) ? '' : 'none';
+    // Monthly leads, so the yearly saving has to be visible from the monthly
+    // card or nobody finds it. This is the only place that still names the
+    // yearly number while monthly is selected.
     $('permo').textContent = plan === 'annual'
-      ? 'About ' + perMonth() + ' a month for the whole house'
-      : 'For the whole house, month to month';
+      ? 'For the whole house, billed once a year'
+      : 'For the whole house. Or ' + fmt(CONFIG.annual) + ' a year, saving ' + fmt(save) + '.';
     applyTrial(plan);
   }
 
@@ -1697,26 +1706,27 @@ body.pop-open .sticky{transform:translateY(160%)!important}
     var price = plan === 'monthly' ? fmt(CONFIG.monthly) + '/month' : fmt(CONFIG.annual) + '/year';
 
     all('.js-fine').forEach(function (e) {
-      e.textContent = d + ' days free, then ' + fmt(CONFIG.annual) + ' a year (about '
-        + perMonth() + ' a month) or ' + fmt(CONFIG.monthly) + ' a month. Cancel anytime. '
+      e.textContent = d + ' days free, then ' + fmt(CONFIG.monthly) + ' a month or '
+        + fmt(CONFIG.annual) + ' a year. Cancel anytime. '
         + 'Works on iPhone, Android, any computer and the tablet already in your drawer.';
     });
     all('.js-trial-faq').forEach(function (e) {
-      e.textContent = 'We’ll email you a reminder before your ' + d + ' days are up. If you keep '
+      e.textContent = 'Your ' + d + ' days run from the day you sign up. If you keep '
         + 'going, your subscription starts automatically on the plan you picked. Cancel any time '
         + 'before then from Settings and you won’t be charged.';
     });
-    $('terms').textContent = 'Your ' + d + '-day free trial starts when you sign up, and we’ll email '
-      + 'you a reminder before it ends. Unless you cancel before then, your subscription starts '
+    $('terms').textContent = 'Your ' + d + '-day free trial starts when you sign up. '
+      + 'Unless you cancel before then, your subscription starts '
       + 'automatically at ' + price + ' and renews at that rate until you cancel. Cancel any time from '
       + 'Settings in the app; a paid plan runs to the end of the period you paid for.';
   }
 
-  all('.js-permo').forEach(function (e) { e.textContent = perMonth(); });
   all('.toggle button').forEach(function (b) {
     b.addEventListener('click', function () { setPlan(b.dataset.plan); });
   });
-  setPlan('annual');
+  // Monthly first. $12.99 is the smaller number to say out loud, and the
+  // yearly saving is one tap away and named on the monthly card.
+  setPlan('monthly');
 
   // The install-tab code lived here until 5 Nov 2026. It rewrote step 4 to
   // say Safari or Chrome depending on the device, for a six-step
