@@ -237,6 +237,15 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:10px}
     site: 'website'
   };
   var MEDIUM_FALLBACK = 'press';
+
+  // The site's own buttons are not part of a seasonal push, they are always
+  // there, so labelling them christmas-2026 would mislabel ordinary organic
+  // traffic as a holiday campaign for as long as nobody noticed. They get
+  // 'evergreen' instead, which stays true in January.
+  var CAMPAIGN_BY_TAG = {
+    site: 'evergreen',
+    sticky: 'evergreen'
+  };
   var CAMPAIGN_FALLBACK = 'christmas-2026';
 
   function param(name) {
@@ -260,9 +269,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:10px}
   // sanitised rather than matched: lowercase letters, digits and dashes
   // only, length capped. Anything else falls back, so junk from a pasted
   // link cannot reach a report.
-  function adCampaign() {
+  function adCampaign(c) {
     var v = param('cmp').replace(/[^a-z0-9-]/g, '').slice(0, 40);
-    return v || CAMPAIGN_FALLBACK;
+    return v || CAMPAIGN_BY_TAG[c] || CAMPAIGN_FALLBACK;
   }
 
   // Apple's ct is a campaign NAME, shown as typed in App Store Connect, not a
@@ -304,7 +313,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:10px}
 
   var c = campaign();
   var apple = appleURL(c);
-  var play  = playURL(c, medium(c), adCampaign());
+  var play  = playURL(c, medium(c), adCampaign(c));
 
   var a = document.getElementById('apple');
   var g = document.getElementById('google');

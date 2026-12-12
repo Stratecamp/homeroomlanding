@@ -199,11 +199,24 @@ footer strong{font-weight:600;color:var(--ink-2)}
        one is the same download" needed the cards to have come first. -->
   <div class="get rise d1">
     <p class="line">One download, both editions. Pick your side when you open it.</p>
+    <!-- Campaign parameters go straight onto each store URL rather than
+         through /get. A badge has to link to its own store: Google's terms
+         require it, and an Apple badge that could land on Google Play would
+         be wrong whatever the terms said. So the tagging is duplicated here
+         by necessity, not by accident.
+
+         source 'site' matches what the landing page's own buttons send
+         through /get. campaign 'evergreen' rather than christmas-2026,
+         because these buttons are permanent and a seasonal label on them
+         would quietly mis-file organic traffic once the season ends.
+
+         Play reads one referrer value holding an encoded query string,
+         which is why the separators are already %3D and %26 here. -->
     <div class="badges">
-      <a class="badge-link" href="https://apps.apple.com/us/app/id6827345668" aria-label="Download homeroom on the App Store">
+      <a class="badge-link" href="https://apps.apple.com/app/apple-store/id6827345668?pt=129308936&amp;ct=site&amp;mt=8" aria-label="Download homeroom on the App Store">
         <img src="appstore-badge-black.svg" alt="Download on the App Store" width="144" height="48">
       </a>
-      <a class="badge-link" href="https://play.google.com/store/apps/details?id=com.homeroomforfamily.app" aria-label="Get homeroom on Google Play">
+      <a class="badge-link" href="https://play.google.com/store/apps/details?id=com.homeroomforfamily.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Devergreen" aria-label="Get homeroom on Google Play">
         <img src="googleplay-badge.png" alt="Get it on Google Play" width="162" height="48">
       </a>
     </div>
