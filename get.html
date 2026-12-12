@@ -238,15 +238,22 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:10px}
   };
   var MEDIUM_FALLBACK = 'press';
 
-  // The site's own buttons are not part of a seasonal push, they are always
-  // there, so labelling them christmas-2026 would mislabel ordinary organic
-  // traffic as a holiday campaign for as long as nobody noticed. They get
-  // 'evergreen' instead, which stays true in January.
-  var CAMPAIGN_BY_TAG = {
-    site: 'evergreen',
-    sticky: 'evergreen'
-  };
-  var CAMPAIGN_FALLBACK = 'christmas-2026';
+  // The default is 'evergreen' and the SEASONAL tags are the exception,
+  // rather than the other way round.
+  //
+  // It started the other way: christmas-2026 was the fallback, so anything
+  // not named inherited it. That is a trap with a delay on it. Every tag
+  // added later silently joins a holiday campaign, and nothing fails, so
+  // nobody finds out until someone reads a report in March and wonders why
+  // Christmas is still running. tiktok landed in exactly that hole within a
+  // day of being added, and the ads are evergreen.
+  //
+  // Listing the push instead means a new tag is timeless until somebody
+  // deliberately says otherwise, and retiring the push in January is
+  // emptying this array rather than hunting for the tags it touched.
+  var CHRISTMAS_PUSH = ['dc-tv','clt-tv','molette','black-business',
+                        'parenting','threads','creators','swap','press-page'];
+  var CAMPAIGN_FALLBACK = 'evergreen';
 
   function param(name) {
     var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(window.location.search);
@@ -271,7 +278,8 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:10px}
   // link cannot reach a report.
   function adCampaign(c) {
     var v = param('cmp').replace(/[^a-z0-9-]/g, '').slice(0, 40);
-    return v || CAMPAIGN_BY_TAG[c] || CAMPAIGN_FALLBACK;
+    if (v) return v;
+    return CHRISTMAS_PUSH.indexOf(c) === -1 ? CAMPAIGN_FALLBACK : 'christmas-2026';
   }
 
   // Apple's ct is a campaign NAME, shown as typed in App Store Connect, not a
