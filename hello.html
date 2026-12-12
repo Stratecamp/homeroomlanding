@@ -139,15 +139,24 @@ h1{margin:0;font-size:clamp(34px,9vw,44px);line-height:1;font-weight:600;letter-
    are for people who want to read about the one they came for; this is
    for people who have already decided.
 
-   The BLACK badge, because this page is paper. The dark band on the
-   home page takes the white one. Apple supplies both and forbids
-   recreating either, which is why the filenames say which is which. */
-.get{display:flex;flex-direction:column;align-items:center;gap:12px;
+   BLACK artwork on both, because this page is paper. The dark band on
+   the home page takes Apple's white badge instead. Neither may be
+   recreated or restyled, which is why the filenames say which is which.
+
+   Equal height is equal visual height here: Apple's SVG is 119.66 x 40
+   and Google's PNG is 478 x 142, and both carry their own frame. The
+   18px gap clears the quarter-of-badge-height that Google's terms ask
+   for at 48px, and each badge links to its own store rather than to a
+   router, which Google's terms also require. */
+.get{display:flex;flex-direction:column;align-items:center;gap:14px;
   padding-top:4px;text-align:center}
 .get .line{margin:0;font-size:14px;line-height:1.45;color:var(--graphite);max-width:34ch}
+.get .badges{display:flex;align-items:center;justify-content:center;
+  gap:18px;flex-wrap:wrap}
 .get .badge-link{display:inline-block;line-height:0;border-radius:9px;
   transition:transform 200ms var(--ease),opacity 200ms var(--ease)}
 .get .badge-link img{display:block;height:48px;width:auto}
+@media (max-width:400px){.get .badges{gap:12px}.get .badge-link img{height:42px}}
 @media (hover:hover){.get .badge-link:hover{transform:translateY(-2px);opacity:.9}}
 .get .badge-link:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
 
@@ -183,10 +192,27 @@ footer strong{font-weight:600;color:var(--ink-2)}
     <p class="lede">Where the invisible work becomes visible. Built by a mom.</p>
   </header>
 
+  <!-- Moved above the cards on 12 December. Both editions are the same
+       binary, so the download does not depend on which card somebody reads,
+       and burying it under two cards made the one unambiguous action on this
+       page the last thing anybody saw. The line had to change with it: "Either
+       one is the same download" needed the cards to have come first. -->
+  <div class="get rise d1">
+    <p class="line">One download, both editions. Pick your side when you open it.</p>
+    <div class="badges">
+      <a class="badge-link" href="https://apps.apple.com/us/app/id6827345668" aria-label="Download homeroom on the App Store">
+        <img src="appstore-badge-black.svg" alt="Download on the App Store" width="144" height="48">
+      </a>
+      <a class="badge-link" href="https://play.google.com/store/apps/details?id=com.homeroomforfamily.app" aria-label="Get homeroom on Google Play">
+        <img src="googleplay-badge.png" alt="Get it on Google Play" width="162" height="48">
+      </a>
+    </div>
+  </div>
+
   <p class="pick rise d1">Pick yours</p>
 
   <div class="cards">
-    <a class="card family rise d1" href="/" aria-label="homeroom for family: the command center for the whole house. Try it free for 7 days.">
+    <a class="card family rise d2" href="/" aria-label="homeroom for family: the command center for the whole house. Try it free for 7 days.">
       <div class="spectrum" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <div class="top">
         <span class="lockup"><span class="wm"><span class="c1">h</span><span class="c2">o</span><span class="c3">m</span><span class="c4">e</span><span class="c5">r</span><span class="c1">o</span><span class="c2">o</span><span class="c3">m</span></span><span class="ed">for family</span></span>
@@ -205,7 +231,7 @@ footer strong{font-weight:600;color:var(--ink-2)}
       </div>
     </a>
 
-    <a class="card students rise d2" href="https://homeroomforstudents.com/" aria-label="homeroom for students: classes, due dates and the stuff you'll forget by Thursday. Free to start.">
+    <a class="card students rise d3" href="https://homeroomforstudents.com/" aria-label="homeroom for students: classes, due dates and the stuff you'll forget by Thursday. Free to start.">
       <div class="top">
         <span class="lockup"><span class="wm"><span class="c1">h</span><span class="c2">o</span><span class="c3">m</span><span class="c4">e</span><span class="c5">r</span><span class="c1">o</span><span class="c2">o</span><span class="c3">m</span></span><span class="ed">for students</span></span>
         <span class="tag">STUDENTS</span>
@@ -223,17 +249,11 @@ footer strong{font-weight:600;color:var(--ink-2)}
     </a>
   </div>
 
-  <div class="get rise d2">
-    <p class="line">Either one is the same download. Pick your side when you open it.</p>
-    <a class="badge-link" href="https://apps.apple.com/us/app/id6827345668" aria-label="Download homeroom on the App Store">
-      <img src="appstore-badge-black.svg" alt="Download on the App Store" width="120" height="40">
-    </a>
-  </div>
 </main>
 
 <footer>
   <span><strong>homeroom</strong> · household operations, shared.</span>
-  <span>© 2026 homeroom for family, LLC</span>
+  <span>© 2026 Homeroom HQ · Homeroom for Family, LLC</span>
 </footer>
 </body>
 </html>
