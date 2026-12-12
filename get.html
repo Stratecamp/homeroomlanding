@@ -87,15 +87,56 @@ a:hover{color:var(--action)}
 .nav .back{font-size:15px;color:var(--muted);text-decoration:none}
 .nav .back:hover{color:var(--action);text-decoration:underline}
 
-main{padding:64px 0 88px;text-align:center}
-h1{font-size:clamp(34px,5.4vw,50px);line-height:1.06;letter-spacing:-.035em;
+/* main.wrap, not main. The element carries class="wrap", and .wrap sets
+   padding:0 20px, which outranks a bare element selector on specificity. So
+   the vertical padding written here was being thrown away and the heading
+   sat against the nav rule. It looked like a spacing choice; it was a
+   specificity bug. */
+main.wrap{padding:52px 20px 76px;text-align:center}
+
+/* The page is short by design, so on a tall window the footer used to come
+   to rest somewhere in the middle with dead space under it. Column flex
+   pins it to the bottom at any height without giving the content a scroll
+   it does not need. */
+body{min-height:100svh;display:flex;flex-direction:column}
+footer{flex:none}
+
+/* Centred in whatever space is left rather than parked at the top. This page
+   holds one short block and one action, so on a laptop window a top-aligned
+   block leaves a void above the footer that reads as something failing to
+   load. The padding still applies, so on a short window the block starts at
+   the top and the page simply scrolls. */
+main.wrap{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}
+
+/* The brand's spectrum, one band per household colour. It carries the
+   identity on a page too small to earn it any other way, and it gives the
+   headline something to sit under so it does not float in the middle of the
+   viewport. */
+.rule{display:flex;width:168px;height:8px;margin:0 auto 24px;
+  border-radius:8px;overflow:hidden}
+.rule i{flex:1}
+
+h1{font-size:clamp(32px,4.6vw,44px);line-height:1.04;letter-spacing:-.035em;
   color:var(--ink);margin:0;font-weight:600}
-.lede{font-size:19px;color:var(--body);margin:18px auto 0;max-width:40ch}
+.lede{font-size:19px;line-height:1.5;color:var(--body);margin:14px auto 0;
+  max-width:34ch;text-wrap:balance}
+
+/* The offer used to be the tail of the lede, so it wrapped onto a line of
+   its own and read as a wrapping bug rather than a line somebody wrote. As
+   a chip it is deliberate, and it is the one fact worth repeating this close
+   to the button. */
+/* align-self, because main is now a column flex container and a stretched
+   child would make this pill as wide as the page with its text adrift at
+   one end. */
+.trial{display:inline-flex;align-self:center;align-items:center;gap:9px;margin:20px 0 0;
+  background:var(--sunk);border:1px solid var(--line-3);border-radius:999px;
+  padding:8px 17px;font-size:14.5px;font-weight:550;color:var(--ink)}
+.trial i{width:7px;height:7px;border-radius:50%;background:var(--teal);flex:none}
 
 .stores{
-  margin:40px auto 0;background:var(--card);border:1px solid var(--line-2);
-  border-radius:var(--radius-lg);padding:34px 28px;box-shadow:var(--lift);
-  max-width:620px;
+  margin:30px auto 0;background:var(--card);border:1px solid var(--line-2);
+  border-radius:var(--radius-lg);padding:26px 24px;box-shadow:var(--lift);
+  max-width:520px;
 }
 /* Google's badge guidance asks for clear space of a quarter of the badge
    height on every side. The gap and the padding here are both above that at
@@ -148,8 +189,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:10px}
 
 <main class="wrap">
 
+  <div class="rule" aria-hidden="true"><i style="background:#2F6661"></i><i style="background:#D9472B"></i><i style="background:#DC9A27"></i><i style="background:#E78A9B"></i><i style="background:#7A8B5C"></i><i style="background:#5E8CA7"></i><i style="background:#9B6B9E"></i><i style="background:#B5803F"></i></div>
+
   <h1>Get homeroom</h1>
-  <p class="lede">The whole week in one place, for everyone in the house. Free for 7 days.</p>
+  <p class="lede">The whole week in one place, for everyone in the house.</p>
+  <p class="trial"><i aria-hidden="true"></i>7 days free, no card needed</p>
 
   <div class="stores">
     <div class="badges">
