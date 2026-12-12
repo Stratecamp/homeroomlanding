@@ -207,21 +207,60 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:10px}
   // campaign never appears. Empty means the Apple link ships clean.
   var PROVIDER_TOKEN = '';
 
-  // Every tag the press push uses on day one. An unknown tag is not trusted
-  // through to a store URL: it falls back, because this value is read from a
-  // query string that anyone can type.
-  // The press tags, plus the ones the site's own buttons send. Without
-  // 'sticky' in here the landing page's own download button would be
-  // reported as press-page, which would quietly overstate the press push.
+  // The press tags, the ones the site's own buttons send, and the paid
+  // channels. An unknown tag is never trusted through to a store URL,
+  // because this value is read from a query string anyone can type: it falls
+  // back instead. That fallback is also why this list has to be kept current.
+  // A tag missing from here is not dropped, it is silently reported as
+  // press-page, which overstates the press push rather than losing the row.
   var TAGS = ['dc-tv','clt-tv','molette','black-business','parenting',
-              'threads','creators','swap','press-page','sticky','site','f3'];
+              'threads','creators','swap','press-page','sticky','site','f3',
+              'tiktok'];
   var FALLBACK = 'press-page';
 
+  // Play's referrer carries three fields and Play Console reports on all
+  // three. Until now only utm_source varied: medium was hardcoded to 'press',
+  // so a paid TikTok install and a newspaper piece landed in the same bucket.
+  //
+  // The medium can be set per link with ?m=, and every tag also carries a
+  // sensible default, so the short form ?c=tiktok is already correct and
+  // nobody has to remember both parameters.
+  var MEDIUMS = ['press','paid_social','social','referral','website','email'];
+  var MEDIUM_BY_TAG = {
+    tiktok: 'paid_social',
+    threads: 'social',
+    creators: 'social',
+    f3: 'referral',
+    sticky: 'website',
+    site: 'website'
+  };
+  var MEDIUM_FALLBACK = 'press';
+  var CAMPAIGN_FALLBACK = 'christmas-2026';
+
+  function param(name) {
+    var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(window.location.search);
+    return m ? decodeURIComponent(m[1]).toLowerCase().trim() : '';
+  }
+
   function campaign() {
-    var m = /[?&]c=([^&#]*)/.exec(window.location.search);
-    if (!m) return FALLBACK;
-    var c = decodeURIComponent(m[1]).toLowerCase().trim();
+    var c = param('c');
+    if (!c) return FALLBACK;
     return TAGS.indexOf(c) === -1 ? FALLBACK : c;
+  }
+
+  function medium(c) {
+    var m = param('m');
+    if (m && MEDIUMS.indexOf(m) !== -1) return m;
+    return MEDIUM_BY_TAG[c] || MEDIUM_FALLBACK;
+  }
+
+  // utm_campaign changes far too often to keep an allowlist of, so it is
+  // sanitised rather than matched: lowercase letters, digits and dashes
+  // only, length capped. Anything else falls back, so junk from a pasted
+  // link cannot reach a report.
+  function adCampaign() {
+    var v = param('cmp').replace(/[^a-z0-9-]/g, '').slice(0, 40);
+    return v || CAMPAIGN_FALLBACK;
   }
 
   function appleURL(c) {
@@ -236,17 +275,17 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:10px}
   // Play takes one referrer value, itself URL encoded, holding an encoded
   // query string. Hence the double encoding: encodeURIComponent over a string
   // that already contains %3D and %26.
-  function playURL(c) {
+  function playURL(c, med, cmp) {
     var referrer = 'utm_source=' + c +
-                   '&utm_medium=press' +
-                   '&utm_campaign=christmas-2026';
+                   '&utm_medium=' + med +
+                   '&utm_campaign=' + cmp;
     return 'https://play.google.com/store/apps/details?id=' + PACKAGE +
            '&referrer=' + encodeURIComponent(referrer);
   }
 
   var c = campaign();
   var apple = appleURL(c);
-  var play  = playURL(c);
+  var play  = playURL(c, medium(c), adCampaign());
 
   var a = document.getElementById('apple');
   var g = document.getElementById('google');
