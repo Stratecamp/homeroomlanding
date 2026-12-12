@@ -201,11 +201,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:10px}
   var APP_ID   = '6827345668';
   var PACKAGE  = 'com.homeroomforfamily.app';
 
-  // [CONFIRM] From App Store Connect: Analytics, Acquisition, Campaigns.
-  // Left empty on purpose. Apple ignores ct without a valid pt, and a wrong
-  // token is worse than none because the link still looks fine while the
-  // campaign never appears. Empty means the Apple link ships clean.
-  var PROVIDER_TOKEN = '';
+  // The App Store campaign provider token, from App Store Connect under
+  // Analytics, Acquisition, Campaigns. Set 12 December 2026, which is the
+  // point Apple installs stopped being unattributed.
+  //
+  // Not a secret. Apple puts this in every public campaign link by design,
+  // so it belongs in client code and in the repo.
+  var PROVIDER_TOKEN = '129308936';
 
   // The press tags, the ones the site's own buttons send, and the paid
   // channels. An unknown tag is never trusted through to a store URL,
@@ -263,11 +265,28 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:10px}
     return v || CAMPAIGN_FALLBACK;
   }
 
+  // Apple's ct is a campaign NAME, shown as typed in App Store Connect, not a
+  // slug. Play's utm_source is a key. So a tag can read one way in one report
+  // and another way in the other, and this map is where that is decided. A
+  // tag with no entry falls through to the tag itself, which is fine for
+  // anything whose name needs no dressing up.
+  //
+  // Keep an entry here matching the campaign name used in the ad platform.
+  // Apple creates a campaign from whatever ct it first sees, so a typo does
+  // not fail, it silently opens a second campaign beside the real one.
+  var CT_BY_TAG = {
+    tiktok: 'Tiktok Intro Ads'
+  };
+
+  // apps.apple.com/app/apple-store/id... is the form App Store Connect issues
+  // for campaign links, and the form Apple documents for pt and ct. Kept
+  // exactly as issued rather than folded into the /us/app/id... shape the
+  // plain badges use, because attribution is the whole point of this one.
   function appleURL(c) {
-    var u = 'https://apps.apple.com/us/app/id' + APP_ID;
+    var u = 'https://apps.apple.com/app/apple-store/id' + APP_ID;
     if (PROVIDER_TOKEN) {
       u += '?pt=' + encodeURIComponent(PROVIDER_TOKEN) +
-           '&ct=' + encodeURIComponent(c) + '&mt=8';
+           '&ct=' + encodeURIComponent(CT_BY_TAG[c] || c) + '&mt=8';
     }
     return u;
   }
