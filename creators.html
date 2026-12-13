@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Creator briefs — homeroom</title>
+<meta name="description" content="Paid UGC briefs for homeroom. What we're looking for, what you get, and what each campaign needs.">
+<meta name="theme-color" content="#FCFAF4">
+
+<!-- noindex on purpose. Creators arrive from a Collabstr campaign or a direct
+     message, never from search, and / and /press are the pages that should
+     rank. It also keeps the "what not to say" list, which is a tidy summary
+     of what homeroom cannot do yet, out of search results where a reporter
+     or a competitor would find it. Anyone with the link still sees it, same
+     as the PDF, so this is tidiness rather than secrecy. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://homeroomforfamily.com/creators">
+
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="icon" href="/favicon-16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<style>
+@font-face{font-family:'Geist';src:url('/fonts/Geist-Variable.woff2') format('woff2-variations');
+  font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Geist Mono';src:url('/fonts/GeistMono-Variable.woff2') format('woff2-variations');
+  font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Fredoka';src:url('/fonts/Fredoka-wordmark.ttf') format('truetype-variations');
+  font-weight:700;font-style:normal;font-display:swap}
+
+:root{
+  --paper:#FCFAF4; --stone:#F4F1E8; --card:#FFFFFF; --sunk:#F8F5EC;
+  --ink:#111412; --body:#3A403C; --muted:#5E655F; --soft:#676E66;
+  --line:#ECE9E4; --line-2:#E7E4DF; --line-3:#E2DED8;
+  --teal:#2F6661; --vermilion:#D9472B; --mustard:#DC9A27; --rose:#E78A9B;
+  --moss:#7A8B5C; --dusty:#5E8CA7; --plum:#9B6B9E; --biscuit:#B5803F;
+  --action:#C63F22;
+  --radius-lg:22px; --radius-md:18px; --radius-sm:12px;
+  --lift:0 24px 60px -20px rgba(17,20,18,.35);
+  --page:880px;
+}
+*{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--body);
+  font-family:'Geist',system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.55;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--action)}
+.wrap{max-width:var(--page);margin:0 auto;padding:0 20px}
+
+.nav{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:10}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.wordmark{font-family:'Fredoka',ui-rounded,system-ui,sans-serif;font-weight:700;
+  font-size:26px;letter-spacing:-.01em;text-decoration:none;line-height:1}
+.nav .back{font-size:15px;color:var(--muted);text-decoration:none}
+.nav .back:hover{color:var(--action);text-decoration:underline}
+
+main.wrap{padding:52px 20px 80px}
+.rule{display:flex;width:168px;height:8px;margin:0 0 24px;border-radius:8px;overflow:hidden}
+.rule i{flex:1}
+h1{font-size:clamp(34px,5.2vw,50px);line-height:1.04;letter-spacing:-.035em;
+  color:var(--ink);margin:0;font-weight:600}
+h1 em{font-style:normal;color:var(--teal)}
+.lede{font-size:19px;line-height:1.55;color:var(--body);margin:18px 0 0;max-width:56ch}
+
+section{padding:48px 0 0}
+h2{font-size:15px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 18px;font-family:'Geist Mono',ui-monospace,monospace}
+h3{font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;margin:0}
+.panel{background:var(--card);border:1px solid var(--line-2);border-radius:var(--radius-lg);padding:26px}
+.panel p{margin:0}
+.panel p + p{margin-top:12px}
+
+/* ── brief cards ── */
+.brief{background:var(--card);border:1px solid var(--line-2);border-radius:var(--radius-lg);
+  padding:26px;box-shadow:var(--lift)}
+.brief + .brief{margin-top:14px}
+.brief .top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+.badge{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:5px 13px;
+  font-size:13px;font-weight:600;font-family:'Geist Mono',ui-monospace,monospace;
+  letter-spacing:.04em;text-transform:uppercase}
+.badge i{width:7px;height:7px;border-radius:50%;flex:none}
+.badge.open{background:#EAF2F0;color:#245A55}
+.badge.open i{background:var(--teal)}
+.badge.closed{background:var(--stone);color:var(--soft)}
+.badge.closed i{background:#A8ADA6}
+.brief .meta{margin:14px 0 0;font-size:15px;color:var(--muted)}
+.brief .sum{margin:14px 0 0;font-size:16.5px;line-height:1.55}
+.dates{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.date{background:var(--sunk);border:1px solid var(--line-3);border-radius:var(--radius-sm);
+  padding:10px 14px;min-width:132px}
+.date b{display:block;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--soft);font-weight:600}
+.date span{display:block;font-size:15.5px;font-weight:550;color:var(--ink);margin-top:3px}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.dl a{font-size:14.5px;color:var(--ink);text-decoration:none;background:var(--sunk);
+  border:1px solid var(--line-3);border-radius:999px;padding:9px 17px;font-weight:550}
+.dl a:hover{border-color:var(--action);color:var(--action)}
+.dl a.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dl a.primary:hover{background:var(--action);border-color:var(--action);color:#fff}
+
+/* ── lists ── */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+/* The four-item grid gets a narrower minimum so all four sit on one row at
+   full width, the way they do in the PDF, instead of leaving the last one
+   stranded on a line of its own. */
+.cols.four{grid-template-columns:repeat(auto-fit,minmax(188px,1fr))}
+.cell{background:var(--card);border:1px solid var(--line-2);border-radius:var(--radius-md);
+  padding:20px 20px 22px;border-top:3px solid}
+.cell p{margin:8px 0 0;font-size:15.5px;line-height:1.5;color:var(--body)}
+ul.plain{margin:0;padding-left:20px}
+ul.plain li{margin:7px 0;font-size:16.5px;line-height:1.5}
+ul.no{margin:0;padding:0;list-style:none}
+ul.no li{position:relative;padding-left:22px;margin:9px 0;font-size:16px;line-height:1.5}
+ul.no li:before{content:"";position:absolute;left:0;top:11px;width:12px;height:2px;
+  border-radius:2px;background:var(--vermilion)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+@media (max-width:620px){.two{grid-template-columns:1fr}}
+
+.note{font-size:14.5px;color:var(--soft);margin:16px 0 0;line-height:1.5}
+section > .note{margin-top:22px}
+
+footer{border-top:1px solid var(--line);padding:30px 0 48px;margin-top:64px}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.foot .links{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;align-items:center}
+.foot a{color:var(--muted);text-decoration:none}
+.foot a:hover{color:var(--action);text-decoration:underline}
+.foot .c{color:var(--soft);font-size:13px}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="/" class="wordmark" aria-label="homeroom, home"><span style="color:#2F6661">h</span><span style="color:#D9472B">o</span><span style="color:#DC9A27">m</span><span style="color:#E78A9B">e</span><span style="color:#3E4A40">r</span><span style="color:#2F6661">o</span><span style="color:#D9472B">o</span><span style="color:#DC9A27">m</span></a>
+    <a class="back" href="/">Back to homeroomforfamily.com</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <div class="rule" aria-hidden="true"><i style="background:#2F6661"></i><i style="background:#D9472B"></i><i style="background:#DC9A27"></i><i style="background:#E78A9B"></i><i style="background:#7A8B5C"></i><i style="background:#5E8CA7"></i><i style="background:#9B6B9E"></i><i style="background:#B5803F"></i></div>
+
+  <h1>Show us how your house <em>actually runs.</em></h1>
+  <p class="lede">Paid video made by real US parents. You send us the files and we post them. Nothing goes on your account, and you keep working with us one campaign at a time.</p>
+
+  <section>
+    <h2>Open briefs</h2>
+
+    <!-- data-closes drives the badge. A brief whose date has passed flips to
+         CLOSED by itself, because a page that still says OPEN three weeks
+         after applications shut is worse than no page. With JavaScript off
+         the dates below are still written out in full, so nothing is hidden,
+         the badge is simply less clever. -->
+    <article class="brief" data-closes="2026-12-13">
+      <div class="top">
+        <h3>Holiday break, December 2026</h3>
+        <span class="badge open"><i></i>Open</span>
+      </div>
+      <p class="meta">Paid UGC for TikTok &middot; one video, 20 to 45 seconds &middot; apply through Collabstr</p>
+      <p class="sum">Pick one real moment from this holiday break that usually lands on one person, and tell it in your own words: the moment, what used to happen, what happened in homeroom, what changed in your house. Funny is great. Real is required.</p>
+
+      <div class="dates">
+        <div class="date"><b>Apply</b><span>by Sun 13 Dec</span></div>
+        <div class="date"><b>Use homeroom</b><span>14 to 16 Dec</span></div>
+        <div class="date"><b>Deliver</b><span>by Fri 18 Dec</span></div>
+      </div>
+
+      <div class="dl">
+        <a class="primary" href="/briefs/homeroom-creator-brief-2026-12.pdf" download>Download the full brief, PDF</a>
+        <a href="/briefs/homeroom-creator-brief-2026-12.pdf" target="_blank" rel="noopener">Open in a new tab</a>
+      </div>
+    </article>
+
+    <p class="note">New briefs are posted here. If a brief is closed, the next one usually opens within a few weeks.</p>
+  </section>
+
+  <section>
+    <h2>Who we're looking for</h2>
+    <div class="panel">
+      <ul class="plain">
+        <li>US-based parents, 18 or older, living with kids. Every family shape is welcome: big, blended, co-parenting, multigenerational, military, single parent.</li>
+        <li>Comfortable talking to the camera like you're telling a friend.</li>
+        <li>iPhone or Android, either works.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>What you get</h2>
+    <div class="cols">
+      <div class="cell" style="border-top-color:var(--teal)">
+        <h3>Paid per video</h3>
+        <p>At the rate shown in the campaign you apply through.</p>
+      </div>
+      <div class="cell" style="border-top-color:var(--mustard)">
+        <h3>A free year</h3>
+        <p>A full year of homeroom for your own family, yours to keep either way.</p>
+      </div>
+      <div class="cell" style="border-top-color:var(--moss)">
+        <h3>Nothing on your account</h3>
+        <p>You send the files. We post them on our channels and run them as ads.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What we need</h2>
+    <div class="cols four">
+      <div class="cell" style="border-top-color:var(--teal)">
+        <h3>Live with it</h3>
+        <p>Use homeroom with your family for at least 3 days before you film. We send the free year first.</p>
+      </div>
+      <div class="cell" style="border-top-color:var(--mustard)">
+        <h3>One video</h3>
+        <p>Vertical, 20 to 45 seconds. Talk to camera, and show your phone screen once.</p>
+      </div>
+      <div class="cell" style="border-top-color:var(--vermilion)">
+        <h3>Three openings</h3>
+        <p>Re-record just the first 3 seconds, three different ways.</p>
+      </div>
+      <div class="cell" style="border-top-color:var(--plum)">
+        <h3>Raw clips</h3>
+        <p>Send those too, with no music added.</p>
+      </div>
+    </div>
+    <p class="note">We want your real experience, not a script.</p>
+  </section>
+
+  <section>
+    <h2>Please don't say</h2>
+    <div class="panel">
+      <p>Everything below is either not true yet or not something we can stand behind, so it cannot appear in a video or a caption. This is the part people get wrong by being generous, not by being careless.</p>
+      <div class="two" style="margin-top:16px">
+        <ul class="no">
+          <li>That it syncs both ways with Apple or Google Calendar. It sends events out only.</li>
+          <li>Anything about AI.</li>
+          <li>That Android gets notifications or a home-screen widget. Those are iPhone and iPad only.</li>
+          <li>That it works on a Mac.</li>
+        </ul>
+        <ul class="no">
+          <li>That it's available outside the US.</li>
+          <li>That kids sign up. An adult sets up the house, and kids join with a link.</li>
+          <li>Any other brand's name.</li>
+          <li>Any price other than $12.99 a month or $99 a year, with 7 days free and no card needed.</li>
+        </ul>
+      </div>
+      <p class="note">If you're unsure whether something is true, ask before you film rather than after.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Privacy and your family</h2>
+    <div class="panel">
+      <p>Showing your kids is your choice, and never a requirement. Keep school names, full names and home addresses off camera.</p>
+      <p>Please keep medical details and anything else sensitive out of the app while you're filming, including in private items. A share link can travel further than the person who made it.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Usage rights</h2>
+    <div class="panel">
+      <p>homeroom may post your video on its own channels, and run it as a paid ad on TikTok and Meta, for 90 days from delivery.</p>
+      <p>If a campaign asks for anything beyond that, it will say so in that campaign's brief, and the brief wins.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>How to apply</h2>
+    <div class="panel">
+      <p>Apply through the Collabstr campaign linked in the brief, and send any questions through Collabstr so everything stays in one thread.</p>
+      <p class="note">Thank you for showing people how real houses run.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="wordmark"><span style="color:#2F6661">h</span><span style="color:#D9472B">o</span><span style="color:#DC9A27">m</span><span style="color:#E78A9B">e</span><span style="color:#3E4A40">r</span><span style="color:#2F6661">o</span><span style="color:#D9472B">o</span><span style="color:#DC9A27">m</span></span>
+    <div class="links">
+      <a href="/">Home</a>
+      <a href="/press">Press</a>
+      <a href="/support">Support</a>
+      <a href="https://app.homeroomforfamily.com">Sign in</a>
+      <span class="c">&copy; 2026 Homeroom HQ &middot; Homeroom for Family, LLC</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  // Compare dates only, in local time, so a brief closing "Sun 13 Dec" stays
+  // open for all of the 13th wherever the reader is rather than expiring at
+  // midnight UTC while it is still Saturday evening in the US.
+  var today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  Array.prototype.forEach.call(document.querySelectorAll('.brief[data-closes]'), function (el) {
+    var parts = (el.getAttribute('data-closes') || '').split('-');
+    if (parts.length !== 3) return;
+    var closes = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    if (closes >= today) return;
+
+    var badge = el.querySelector('.badge');
+    if (!badge) return;
+    badge.className = 'badge closed';
+    badge.innerHTML = '<i></i>Closed';
+  });
+})();
+</script>
+
+</body>
+</html>
