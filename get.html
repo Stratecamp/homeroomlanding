@@ -147,8 +147,10 @@ h1{font-size:clamp(32px,4.6vw,44px);line-height:1.04;letter-spacing:-.035em;
 .badges a{display:inline-flex;align-items:center;line-height:0;
   border-radius:10px}
 .badges a:focus-visible{outline:2px solid var(--action);outline-offset:4px}
-.badges img{display:block;width:auto}
-.badges img{height:var(--badge-h)}
+/* Apple's badge is inlined SVG and Google's is a data URI, so one is an
+   <svg> element and one is an <img>. Both get the same height, which is what
+   keeps "equal visual height" true. */
+.badges img,.badges svg{display:block;width:auto;height:var(--badge-h)}
 
 .qr{display:flex;flex-wrap:wrap;justify-content:center;gap:34px;
   margin:30px 0 0;padding:26px 0 0;border-top:1px solid var(--line)}
@@ -177,67 +179,6 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:10px}
 .confirm b{display:block;margin-bottom:6px;color:#4A360A}
 .confirm li{margin:4px 0}
 </style>
-</head>
-<body>
-
-<nav class="nav">
-  <div class="wrap">
-    <a href="/" class="wordmark" aria-label="homeroom, home"><span style="color:#2F6661">h</span><span style="color:#D9472B">o</span><span style="color:#DC9A27">m</span><span style="color:#E78A9B">e</span><span style="color:#3E4A40">r</span><span style="color:#2F6661">o</span><span style="color:#D9472B">o</span><span style="color:#DC9A27">m</span></a>
-    <a class="back" href="/">Back to homeroomforfamily.com</a>
-  </div>
-</nav>
-
-<main class="wrap">
-
-  <div class="rule" aria-hidden="true"><i style="background:#2F6661"></i><i style="background:#D9472B"></i><i style="background:#DC9A27"></i><i style="background:#E78A9B"></i><i style="background:#7A8B5C"></i><i style="background:#5E8CA7"></i><i style="background:#9B6B9E"></i><i style="background:#B5803F"></i></div>
-
-  <h1>Get homeroom</h1>
-  <p class="lede">The whole week in one place, for everyone in the house.</p>
-  <p class="trial"><i aria-hidden="true"></i>7 days free, no card needed</p>
-
-  <div class="stores">
-    <div class="badges">
-      <a class="apple" id="apple" href="https://apps.apple.com/us/app/id6827345668">
-        <img src="/appstore-badge-black.svg" alt="Download on the App Store" width="156" height="52">
-      </a>
-      <a class="google" id="google" href="https://play.google.com/store/apps/details?id=com.homeroomforfamily.app">
-        <img src="/googleplay-badge.png" alt="Get it on Google Play" width="175" height="52">
-      </a>
-    </div>
-
-    <!--
-      The two QR codes belong here, at /qr-appstore.png and /qr-googleplay.png,
-      with the .qr styles below already written for them. They are not in yet:
-      they could not be generated in the session that built this page, and a QR
-      nobody has scanned and confirmed should not go on a page the press uses.
-      Drop the two files in and restore this block:
-
-        <div class="qr">
-          <figure><img src="/qr-appstore.png" alt="QR code linking to homeroom
-            on the App Store"><figcaption>Scan for iPhone and iPad</figcaption></figure>
-          <figure><img src="/qr-googleplay.png" alt="QR code linking to homeroom
-            on Google Play"><figcaption>Scan for Android</figcaption></figure>
-        </div>
-    -->
-  </div>
-
-  <p class="tm">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
-
-</main>
-
-<footer>
-  <div class="wrap foot">
-    <span class="wordmark"><span style="color:#2F6661">h</span><span style="color:#D9472B">o</span><span style="color:#DC9A27">m</span><span style="color:#E78A9B">e</span><span style="color:#3E4A40">r</span><span style="color:#2F6661">o</span><span style="color:#D9472B">o</span><span style="color:#DC9A27">m</span></span>
-    <div class="links">
-      <a href="/">Home</a>
-      <a href="/press">Press</a>
-      <a href="/support">Support</a>
-      <a href="https://app.homeroomforfamily.com">Sign in</a>
-      <span class="c">&copy; 2026 Homeroom HQ &middot; Homeroom for Family, LLC</span>
-    </div>
-  </div>
-</footer>
-
 <script>
 (function () {
   'use strict';
@@ -367,11 +308,6 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:10px}
   var apple = appleURL(c);
   var play  = playURL(c, medium(c), adCampaign(c));
 
-  var a = document.getElementById('apple');
-  var g = document.getElementById('google');
-  if (a) a.href = apple;
-  if (g) g.href = play;
-
   // iPadOS reports itself as a Mac, so the Mac branch has to ask whether the
   // thing has a touch screen before believing it. A real Mac goes to the
   // badges, which is correct: it cannot install either app.
@@ -381,12 +317,137 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:10px}
             (/Macintosh/.test(ua) && typeof document.ontouchend !== 'undefined');
   var android = /Android/.test(ua) && !/Windows Phone/.test(ua);
 
+  // Decide and leave BEFORE the DOM is touched, and before the body is even
+  // parsed, because this script now sits in <head>. It used to run at the end
+  // of <body>, which meant a phone drew the whole page, badges and trademark
+  // line and all, and only then vanished to the store. Every phone visitor
+  // saw a flash of a page that was never meant for them.
+  //
   // replace, not assign: the back button should return to wherever they came
   // from, not to this page, which would bounce them straight back out.
-  if (iOS)          window.location.replace(apple);
-  else if (android) window.location.replace(play);
+  if (iOS)     { window.location.replace(apple); return; }
+  if (android) { window.location.replace(play);  return; }
+
+  // Only a desktop or an unrecognised device gets this far, so the badges are
+  // going to be looked at. Wire them once the elements exist.
+  function wire() {
+    var a = document.getElementById('apple');
+    var g = document.getElementById('google');
+    if (a) a.href = apple;
+    if (g) g.href = play;
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', wire);
+  } else {
+    wire();
+  }
 })();
 </script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="/" class="wordmark" aria-label="homeroom, home"><span style="color:#2F6661">h</span><span style="color:#D9472B">o</span><span style="color:#DC9A27">m</span><span style="color:#E78A9B">e</span><span style="color:#3E4A40">r</span><span style="color:#2F6661">o</span><span style="color:#D9472B">o</span><span style="color:#DC9A27">m</span></a>
+    <a class="back" href="/">Back to homeroomforfamily.com</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <div class="rule" aria-hidden="true"><i style="background:#2F6661"></i><i style="background:#D9472B"></i><i style="background:#DC9A27"></i><i style="background:#E78A9B"></i><i style="background:#7A8B5C"></i><i style="background:#5E8CA7"></i><i style="background:#9B6B9E"></i><i style="background:#B5803F"></i></div>
+
+  <h1>Get homeroom</h1>
+  <p class="lede">The whole week in one place, for everyone in the house.</p>
+  <p class="trial"><i aria-hidden="true"></i>7 days free, no card needed</p>
+
+  <div class="stores">
+    <div class="badges">
+      <a class="apple" id="apple" href="https://apps.apple.com/us/app/id6827345668">
+        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="119.66407" height="40" viewBox="0 0 119.66407 40">
+  <g>
+    <g>
+      <g>
+        <path d="M110.13477,0H9.53468c-.3667,0-.729,0-1.09473.002-.30615.002-.60986.00781-.91895.0127A13.21476,13.21476,0,0,0,5.5171.19141a6.66509,6.66509,0,0,0-1.90088.627A6.43779,6.43779,0,0,0,1.99757,1.99707,6.25844,6.25844,0,0,0,.81935,3.61816a6.60119,6.60119,0,0,0-.625,1.90332,12.993,12.993,0,0,0-.1792,2.002C.00587,7.83008.00489,8.1377,0,8.44434V31.5586c.00489.3105.00587.6113.01515.9219a12.99232,12.99232,0,0,0,.1792,2.0019,6.58756,6.58756,0,0,0,.625,1.9043A6.20778,6.20778,0,0,0,1.99757,38.001a6.27445,6.27445,0,0,0,1.61865,1.1787,6.70082,6.70082,0,0,0,1.90088.6308,13.45514,13.45514,0,0,0,2.0039.1768c.30909.0068.6128.0107.91895.0107C8.80567,40,9.168,40,9.53468,40H110.13477c.3594,0,.7246,0,1.084-.002.3047,0,.6172-.0039.9219-.0107a13.279,13.279,0,0,0,2-.1768,6.80432,6.80432,0,0,0,1.9082-.6308,6.27742,6.27742,0,0,0,1.6172-1.1787,6.39482,6.39482,0,0,0,1.1816-1.6143,6.60413,6.60413,0,0,0,.6191-1.9043,13.50643,13.50643,0,0,0,.1856-2.0019c.0039-.3106.0039-.6114.0039-.9219.0078-.3633.0078-.7246.0078-1.0938V9.53613c0-.36621,0-.72949-.0078-1.09179,0-.30664,0-.61426-.0039-.9209a13.5071,13.5071,0,0,0-.1856-2.002,6.6177,6.6177,0,0,0-.6191-1.90332,6.46619,6.46619,0,0,0-2.7988-2.7998,6.76754,6.76754,0,0,0-1.9082-.627,13.04394,13.04394,0,0,0-2-.17676c-.3047-.00488-.6172-.01074-.9219-.01269-.3594-.002-.7246-.002-1.084-.002Z" style="fill: #a6a6a6"/>
+        <path d="M8.44483,39.125c-.30468,0-.602-.0039-.90429-.0107a12.68714,12.68714,0,0,1-1.86914-.1631,5.88381,5.88381,0,0,1-1.65674-.5479,5.40573,5.40573,0,0,1-1.397-1.0166,5.32082,5.32082,0,0,1-1.02051-1.3965,5.72186,5.72186,0,0,1-.543-1.6572,12.41351,12.41351,0,0,1-.1665-1.875c-.00634-.2109-.01464-.9131-.01464-.9131V8.44434S.88185,7.75293.8877,7.5498a12.37039,12.37039,0,0,1,.16553-1.87207,5.7555,5.7555,0,0,1,.54346-1.6621A5.37349,5.37349,0,0,1,2.61183,2.61768,5.56543,5.56543,0,0,1,4.01417,1.59521a5.82309,5.82309,0,0,1,1.65332-.54394A12.58589,12.58589,0,0,1,7.543.88721L8.44532.875H111.21387l.9131.0127a12.38493,12.38493,0,0,1,1.8584.16259,5.93833,5.93833,0,0,1,1.6709.54785,5.59374,5.59374,0,0,1,2.415,2.41993,5.76267,5.76267,0,0,1,.5352,1.64892,12.995,12.995,0,0,1,.1738,1.88721c.0029.2832.0029.5874.0029.89014.0079.375.0079.73193.0079,1.09179V30.4648c0,.3633,0,.7178-.0079,1.0752,0,.3252,0,.6231-.0039.9297a12.73126,12.73126,0,0,1-.1709,1.8535,5.739,5.739,0,0,1-.54,1.67,5.48029,5.48029,0,0,1-1.0156,1.3857,5.4129,5.4129,0,0,1-1.3994,1.0225,5.86168,5.86168,0,0,1-1.668.5498,12.54218,12.54218,0,0,1-1.8692.1631c-.2929.0068-.5996.0107-.8974.0107l-1.084.002Z"/>
+      </g>
+      <g id="_Group_" data-name="&lt;Group&gt;">
+        <g id="_Group_2" data-name="&lt;Group&gt;">
+          <g id="_Group_3" data-name="&lt;Group&gt;">
+            <path id="_Path_" data-name="&lt;Path&gt;" d="M24.76888,20.30068a4.94881,4.94881,0,0,1,2.35656-4.15206,5.06566,5.06566,0,0,0-3.99116-2.15768c-1.67924-.17626-3.30719,1.00483-4.1629,1.00483-.87227,0-2.18977-.98733-3.6085-.95814a5.31529,5.31529,0,0,0-4.47292,2.72787c-1.934,3.34842-.49141,8.26947,1.3612,10.97608.9269,1.32535,2.01018,2.8058,3.42763,2.7533,1.38706-.05753,1.9051-.88448,3.5794-.88448,1.65876,0,2.14479.88448,3.591.8511,1.48838-.02416,2.42613-1.33124,3.32051-2.66914a10.962,10.962,0,0,0,1.51842-3.09251A4.78205,4.78205,0,0,1,24.76888,20.30068Z" style="fill: #fff"/>
+            <path id="_Path_2" data-name="&lt;Path&gt;" d="M22.03725,12.21089a4.87248,4.87248,0,0,0,1.11452-3.49062,4.95746,4.95746,0,0,0-3.20758,1.65961,4.63634,4.63634,0,0,0-1.14371,3.36139A4.09905,4.09905,0,0,0,22.03725,12.21089Z" style="fill: #fff"/>
+          </g>
+        </g>
+        <g>
+          <path d="M42.30227,27.13965h-4.7334l-1.13672,3.35645H34.42727l4.4834-12.418h2.083l4.4834,12.418H43.438ZM38.0591,25.59082h3.752l-1.84961-5.44727h-.05176Z" style="fill: #fff"/>
+          <path d="M55.15969,25.96973c0,2.81348-1.50586,4.62109-3.77832,4.62109a3.0693,3.0693,0,0,1-2.84863-1.584h-.043v4.48438h-1.8584V21.44238H48.4302v1.50586h.03418a3.21162,3.21162,0,0,1,2.88281-1.60059C53.645,21.34766,55.15969,23.16406,55.15969,25.96973Zm-1.91016,0c0-1.833-.94727-3.03809-2.39258-3.03809-1.41992,0-2.375,1.23047-2.375,3.03809,0,1.82422.95508,3.0459,2.375,3.0459C52.30227,29.01563,53.24953,27.81934,53.24953,25.96973Z" style="fill: #fff"/>
+          <path d="M65.12453,25.96973c0,2.81348-1.50586,4.62109-3.77832,4.62109a3.0693,3.0693,0,0,1-2.84863-1.584h-.043v4.48438h-1.8584V21.44238H58.395v1.50586h.03418A3.21162,3.21162,0,0,1,61.312,21.34766C63.60988,21.34766,65.12453,23.16406,65.12453,25.96973Zm-1.91016,0c0-1.833-.94727-3.03809-2.39258-3.03809-1.41992,0-2.375,1.23047-2.375,3.03809,0,1.82422.95508,3.0459,2.375,3.0459C62.26711,29.01563,63.21438,27.81934,63.21438,25.96973Z" style="fill: #fff"/>
+          <path d="M71.71047,27.03613c.1377,1.23145,1.334,2.04,2.96875,2.04,1.56641,0,2.69336-.80859,2.69336-1.91895,0-.96387-.67969-1.541-2.28906-1.93652l-1.60937-.3877c-2.28027-.55078-3.33887-1.61719-3.33887-3.34766,0-2.14258,1.86719-3.61426,4.51855-3.61426,2.624,0,4.42285,1.47168,4.4834,3.61426h-1.876c-.1123-1.23926-1.13672-1.9873-2.63379-1.9873s-2.52148.75684-2.52148,1.8584c0,.87793.6543,1.39453,2.25488,1.79l1.36816.33594c2.54785.60254,3.60645,1.626,3.60645,3.44238,0,2.32324-1.85059,3.77832-4.79395,3.77832-2.75391,0-4.61328-1.4209-4.7334-3.667Z" style="fill: #fff"/>
+          <path d="M83.34621,19.2998v2.14258h1.72168v1.47168H83.34621v4.99121c0,.77539.34473,1.13672,1.10156,1.13672a5.80752,5.80752,0,0,0,.61133-.043v1.46289a5.10351,5.10351,0,0,1-1.03223.08594c-1.833,0-2.54785-.68848-2.54785-2.44434V22.91406H80.16262V21.44238H81.479V19.2998Z" style="fill: #fff"/>
+          <path d="M86.065,25.96973c0-2.84863,1.67773-4.63867,4.29395-4.63867,2.625,0,4.29492,1.79,4.29492,4.63867,0,2.85645-1.66113,4.63867-4.29492,4.63867C87.72609,30.6084,86.065,28.82617,86.065,25.96973Zm6.69531,0c0-1.9541-.89551-3.10742-2.40137-3.10742s-2.40039,1.16211-2.40039,3.10742c0,1.96191.89453,3.10645,2.40039,3.10645S92.76027,27.93164,92.76027,25.96973Z" style="fill: #fff"/>
+          <path d="M96.18606,21.44238h1.77246v1.541h.043a2.1594,2.1594,0,0,1,2.17773-1.63574,2.86616,2.86616,0,0,1,.63672.06934v1.73828a2.59794,2.59794,0,0,0-.835-.1123,1.87264,1.87264,0,0,0-1.93652,2.083v5.37012h-1.8584Z" style="fill: #fff"/>
+          <path d="M109.3843,27.83691c-.25,1.64355-1.85059,2.77148-3.89844,2.77148-2.63379,0-4.26855-1.76465-4.26855-4.5957,0-2.83984,1.64355-4.68164,4.19043-4.68164,2.50488,0,4.08008,1.7207,4.08008,4.46582v.63672h-6.39453v.1123a2.358,2.358,0,0,0,2.43555,2.56445,2.04834,2.04834,0,0,0,2.09082-1.27344Zm-6.28223-2.70215h4.52637a2.1773,2.1773,0,0,0-2.2207-2.29785A2.292,2.292,0,0,0,103.10207,25.13477Z" style="fill: #fff"/>
+        </g>
+      </g>
+    </g>
+    <g id="_Group_4" data-name="&lt;Group&gt;">
+      <g>
+        <path d="M37.82619,8.731a2.63964,2.63964,0,0,1,2.80762,2.96484c0,1.90625-1.03027,3.002-2.80762,3.002H35.67092V8.731Zm-1.22852,5.123h1.125a1.87588,1.87588,0,0,0,1.96777-2.146,1.881,1.881,0,0,0-1.96777-2.13379h-1.125Z" style="fill: #fff"/>
+        <path d="M41.68068,12.44434a2.13323,2.13323,0,1,1,4.24707,0,2.13358,2.13358,0,1,1-4.24707,0Zm3.333,0c0-.97607-.43848-1.54687-1.208-1.54687-.77246,0-1.207.5708-1.207,1.54688,0,.98389.43457,1.55029,1.207,1.55029C44.57522,13.99463,45.01369,13.42432,45.01369,12.44434Z" style="fill: #fff"/>
+        <path d="M51.57326,14.69775h-.92187l-.93066-3.31641h-.07031l-.92676,3.31641h-.91309l-1.24121-4.50293h.90137l.80664,3.436h.06641l.92578-3.436h.85254l.92578,3.436h.07031l.80273-3.436h.88867Z" style="fill: #fff"/>
+        <path d="M53.85354,10.19482H54.709v.71533h.06641a1.348,1.348,0,0,1,1.34375-.80225,1.46456,1.46456,0,0,1,1.55859,1.6748v2.915h-.88867V12.00586c0-.72363-.31445-1.0835-.97168-1.0835a1.03294,1.03294,0,0,0-1.0752,1.14111v2.63428h-.88867Z" style="fill: #fff"/>
+        <path d="M59.09377,8.437h.88867v6.26074h-.88867Z" style="fill: #fff"/>
+        <path d="M61.21779,12.44434a2.13346,2.13346,0,1,1,4.24756,0,2.1338,2.1338,0,1,1-4.24756,0Zm3.333,0c0-.97607-.43848-1.54687-1.208-1.54687-.77246,0-1.207.5708-1.207,1.54688,0,.98389.43457,1.55029,1.207,1.55029C64.11232,13.99463,64.5508,13.42432,64.5508,12.44434Z" style="fill: #fff"/>
+        <path d="M66.4009,13.42432c0-.81055.60352-1.27783,1.6748-1.34424l1.21973-.07031v-.38867c0-.47559-.31445-.74414-.92187-.74414-.49609,0-.83984.18213-.93848.50049h-.86035c.09082-.77344.81836-1.26953,1.83984-1.26953,1.12891,0,1.76563.562,1.76563,1.51318v3.07666h-.85547v-.63281h-.07031a1.515,1.515,0,0,1-1.35254.707A1.36026,1.36026,0,0,1,66.4009,13.42432Zm2.89453-.38477v-.37646l-1.09961.07031c-.62012.0415-.90137.25244-.90137.64941,0,.40527.35156.64111.835.64111A1.0615,1.0615,0,0,0,69.29543,13.03955Z" style="fill: #fff"/>
+        <path d="M71.34816,12.44434c0-1.42285.73145-2.32422,1.86914-2.32422a1.484,1.484,0,0,1,1.38086.79h.06641V8.437h.88867v6.26074h-.85156v-.71143h-.07031a1.56284,1.56284,0,0,1-1.41406.78564C72.0718,14.772,71.34816,13.87061,71.34816,12.44434Zm.918,0c0,.95508.4502,1.52979,1.20313,1.52979.749,0,1.21191-.583,1.21191-1.52588,0-.93848-.46777-1.52979-1.21191-1.52979C72.72121,10.91846,72.26613,11.49707,72.26613,12.44434Z" style="fill: #fff"/>
+        <path d="M79.23,12.44434a2.13323,2.13323,0,1,1,4.24707,0,2.13358,2.13358,0,1,1-4.24707,0Zm3.333,0c0-.97607-.43848-1.54687-1.208-1.54687-.77246,0-1.207.5708-1.207,1.54688,0,.98389.43457,1.55029,1.207,1.55029C82.12453,13.99463,82.563,13.42432,82.563,12.44434Z" style="fill: #fff"/>
+        <path d="M84.66945,10.19482h.85547v.71533h.06641a1.348,1.348,0,0,1,1.34375-.80225,1.46456,1.46456,0,0,1,1.55859,1.6748v2.915H87.605V12.00586c0-.72363-.31445-1.0835-.97168-1.0835a1.03294,1.03294,0,0,0-1.0752,1.14111v2.63428h-.88867Z" style="fill: #fff"/>
+        <path d="M93.51516,9.07373v1.1416h.97559v.74854h-.97559V13.2793c0,.47168.19434.67822.63672.67822a2.96657,2.96657,0,0,0,.33887-.02051v.74023a2.9155,2.9155,0,0,1-.4834.04541c-.98828,0-1.38184-.34766-1.38184-1.21582v-2.543h-.71484v-.74854h.71484V9.07373Z" style="fill: #fff"/>
+        <path d="M95.70461,8.437h.88086v2.48145h.07031a1.3856,1.3856,0,0,1,1.373-.80664,1.48339,1.48339,0,0,1,1.55078,1.67871v2.90723H98.69v-2.688c0-.71924-.335-1.0835-.96289-1.0835a1.05194,1.05194,0,0,0-1.13379,1.1416v2.62988h-.88867Z" style="fill: #fff"/>
+        <path d="M104.76125,13.48193a1.828,1.828,0,0,1-1.95117,1.30273A2.04531,2.04531,0,0,1,100.73,12.46045a2.07685,2.07685,0,0,1,2.07617-2.35254c1.25293,0,2.00879.856,2.00879,2.27V12.688h-3.17969v.0498a1.1902,1.1902,0,0,0,1.19922,1.29,1.07934,1.07934,0,0,0,1.07129-.5459Zm-3.126-1.45117h2.27441a1.08647,1.08647,0,0,0-1.1084-1.1665A1.15162,1.15162,0,0,0,101.63527,12.03076Z" style="fill: #fff"/>
+      </g>
+    </g>
+  </g>
+</svg>
+      </a>
+      <a class="google" id="google" href="https://play.google.com/store/apps/details?id=com.homeroomforfamily.app">
+        <img src="data:image/png;base64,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" alt="Get it on Google Play" width="175" height="52">
+      </a>
+    </div>
+
+    <!--
+      The two QR codes belong here, at /qr-appstore.png and /qr-googleplay.png,
+      with the .qr styles below already written for them. They are not in yet:
+      they could not be generated in the session that built this page, and a QR
+      nobody has scanned and confirmed should not go on a page the press uses.
+      Drop the two files in and restore this block:
+
+        <div class="qr">
+          <figure><img src="/qr-appstore.png" alt="QR code linking to homeroom
+            on the App Store"><figcaption>Scan for iPhone and iPad</figcaption></figure>
+          <figure><img src="/qr-googleplay.png" alt="QR code linking to homeroom
+            on Google Play"><figcaption>Scan for Android</figcaption></figure>
+        </div>
+    -->
+  </div>
+
+  <p class="tm">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="wordmark"><span style="color:#2F6661">h</span><span style="color:#D9472B">o</span><span style="color:#DC9A27">m</span><span style="color:#E78A9B">e</span><span style="color:#3E4A40">r</span><span style="color:#2F6661">o</span><span style="color:#D9472B">o</span><span style="color:#DC9A27">m</span></span>
+    <div class="links">
+      <a href="/">Home</a>
+      <a href="/press">Press</a>
+      <a href="/support">Support</a>
+      <a href="https://app.homeroomforfamily.com">Sign in</a>
+      <span class="c">&copy; 2026 Homeroom HQ &middot; Homeroom for Family, LLC</span>
+    </div>
+  </div>
+</footer>
+
 
 </body>
 </html>
