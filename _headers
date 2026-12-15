@@ -17,6 +17,8 @@
   Cache-Control: public, max-age=604800
 /favicon*.png
   Cache-Control: public, max-age=604800
+/photos/*
+  Cache-Control: public, max-age=604800
 
 # The pages themselves must not be cached hard, or a copy fix takes a week
 # to show up.

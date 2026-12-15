@@ -25,6 +25,7 @@
 <link rel="icon" href="/favicon-16.png" sizes="16x16">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
+<script>document.documentElement.classList.add('js')</script>
 <style>
 /* ============================================================
    homeroom for family — homepage
@@ -773,6 +774,208 @@ body.pop-open .sticky{transform:translateY(160%)!important}
   html{scroll-behavior:auto}
 }
 </style>
+<style>
+/* ============================================================
+   People on the page (Dec 2026)
+   ------------------------------------------------------------
+   Five stock family photos, used as the story rather than as
+   decoration: the hero opens out of a card into the full window,
+   the story section brings a photo up out of the dark as every
+   worry gets an owner, and a mosaic mixes photos with the
+   family's own colours. All motion is scroll-driven or plays
+   once, is transform/opacity/clip-path only, and every piece
+   has a finished state that reduced motion simply shows.
+   ============================================================ */
+:root{--ease:cubic-bezier(.2,.7,.2,1)}
+
+/* ---------- hero ---------- */
+.hero .lede .loop{margin-left:.2em}
+.hero h1 .down{display:inline-block;color:var(--action);
+  animation:settle 1.1s .5s var(--ease) both}
+@keyframes settle{from{transform:translateY(-.32em);opacity:0}to{transform:none;opacity:1}}
+
+.cinema{--p:0;position:relative;margin:clamp(44px,6vw,76px) calc(50% - 50vw) 0;
+  padding-bottom:clamp(24px,4vw,56px)}
+.cinema-frame{position:relative;height:min(86vh,58vw);min-height:460px;overflow:hidden;
+  /* inset like a card at rest, the full width of the window when p is 1 */
+  --inx:calc((1 - var(--p)) * max(4vw, (100vw - var(--page)) / 2));
+  clip-path:inset(0 var(--inx) round calc(36px * (1 - var(--p)) + 0px));
+  will-change:clip-path}
+.cinema-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:50% 40%;transform:scale(calc(1.14 - var(--p) * .14));
+  transform-origin:50% 60%;will-change:transform}
+.cinema-shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(17,20,18,0) 55%,rgba(17,20,18,.28) 100%)}
+
+.chips{position:absolute;inset:0;max-width:var(--page);margin:0 auto;pointer-events:none}
+.chip{position:absolute;display:flex;align-items:center;gap:12px;text-align:left;
+  padding:12px 18px 12px 12px;border-radius:20px;
+  background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(18px) saturate(1.6);
+  backdrop-filter:blur(18px) saturate(1.6);
+  box-shadow:0 18px 40px -18px rgba(17,20,18,.45),inset 0 0 0 1px rgba(255,255,255,.6);
+  opacity:0;animation:chipIn .9s var(--ease) forwards, bob 7s ease-in-out infinite}
+.chip b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.chip small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.chip-ic{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center}
+.chip-ic.spectrum{background:conic-gradient(#2F6661 0 12.5%,#D9472B 0 25%,#DC9A27 0 37.5%,#E78A9B 0 50%,#7A8B5C 0 62.5%,#5E8CA7 0 75%,#9B6B9E 0 87.5%,#B5803F 0);border-radius:50%}
+.c1{left:6%;top:14%;animation-delay:1.0s,1.9s}
+.c2{right:5%;top:30%;animation-delay:1.5s,2.4s}
+.c3{left:9%;bottom:16%;animation-delay:2.0s,2.9s}
+.c4{right:9%;bottom:10%;animation-delay:2.5s,3.4s}
+@keyframes chipIn{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+
+@media (max-width:760px){
+  .cinema-frame{height:auto;aspect-ratio:4/5;min-height:0}
+  .cinema-img{object-position:58% 50%}
+  .chip{padding:9px 14px 9px 9px;border-radius:16px;gap:10px}
+  .chip b{font-size:13.5px}.chip small{font-size:12px}
+  .chip-ic{width:28px;height:28px;border-radius:9px}
+  .c1{left:5vw;top:5%}.c2{right:5vw;top:auto;bottom:19%}
+  .c3{display:none}.c4{right:auto;left:5vw;bottom:6%}
+}
+
+/* ---------- story: the list in your head ---------- */
+.story{--p:0;--k:0;position:relative;height:300vh;background:var(--night);color:var(--on-night)}
+.story-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.story-media,.story-img{position:absolute;inset:0;width:100%;height:100%}
+.story-img{object-fit:cover;object-position:62% 35%}
+.story-img.blur{filter:blur(22px) brightness(.5) saturate(.6);transform:scale(1.12)}
+.story-img.clear{opacity:var(--k);transform:scale(calc(1.06 - var(--k) * .06))}
+.story-shade{position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(11,13,12,.92) 0%,rgba(11,13,12,.78) 38%,rgba(11,13,12,calc(.55 - var(--k) * .5)) 70%,rgba(11,13,12,calc(.4 - var(--k) * .4)) 100%)}
+.story-copy{position:relative;height:100%;display:grid;align-items:center}
+.story-a,.story-b{grid-area:1/1;max-width:560px}
+.story-a{opacity:calc(1 - var(--k) * 1.6);transform:translateY(calc(var(--k) * -40px))}
+.story-b{opacity:calc(var(--k) * 1.6 - .6);transform:translateY(calc((1 - var(--k)) * 40px))}
+.story-time{font-size:14px;letter-spacing:.08em;color:#E78A9B}
+.story h2{margin-top:14px;font-size:clamp(34px,4.6vw,62px);line-height:1.02;font-weight:600;letter-spacing:-.045em}
+.story-b p{margin-top:22px;font-size:clamp(18px,1.7vw,21px);line-height:1.5;color:#E6E7E3}
+.thoughts{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:10px}
+.thoughts li{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  min-height:48px;padding:10px 12px 10px 18px;border-radius:14px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);
+  font-size:clamp(15px,1.35vw,17px);transition:background .5s var(--ease),border-color .5s var(--ease)}
+.thoughts .q{transition:color .5s var(--ease)}
+.thoughts .who{flex:none;display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px 0 4px;
+  border-radius:999px;background:var(--c);color:#fff;font-size:13px;font-weight:600;white-space:nowrap;
+  opacity:0;transform:translateX(14px) scale(.9);transition:opacity .45s var(--ease),transform .55s var(--ease)}
+.thoughts .who i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
+  background:rgba(255,255,255,.25);font-style:normal;font-size:11px}
+.thoughts li.got{background:rgba(255,255,255,.1);border-color:color-mix(in srgb,var(--c) 70%,transparent)}
+.thoughts li.got .q{color:#9AA096}
+.thoughts li.got .who{opacity:1;transform:none}
+@media (max-width:760px){
+  .story-shade{background:linear-gradient(180deg,rgba(11,13,12,.62) 0%,rgba(11,13,12,.86) 45%,rgba(11,13,12,calc(.9 - var(--k) * .55)) 100%)}
+  .story-img{object-position:42% 30%}
+  .story-copy{align-items:center;padding-block:64px 84px}
+  .thoughts li{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 12px}
+  .thoughts .q{font-size:15px}
+  .thoughts .who{height:26px;font-size:12px}
+  .thoughts li:not(.got) .who{position:absolute}
+}
+
+/* ---------- relief: the week, moved down from the hero ---------- */
+.relief{padding:clamp(90px,11vw,150px) max(16px,4vw) 0;text-align:center;background:var(--paper)}
+.relief .kicker{color:var(--teal)}
+.relief h2{margin:14px auto 0;max-width:900px;font-size:clamp(36px,5.2vw,72px);line-height:1;
+  font-weight:600;letter-spacing:-.045em}
+.relief .lede{margin:22px auto 0;max-width:640px;font-size:clamp(17px,1.7vw,21px);line-height:1.5;color:var(--muted)}
+.relief .stage{perspective:1600px}
+.stage.rise .tablet{transform-origin:50% 100%;transition:transform 1.3s var(--ease),opacity 1s var(--ease)}
+.stage.rise:not(.in) .tablet{transform:rotateX(18deg) translateY(60px) scale(.94);opacity:.4}
+.stage.rise .sheet,.stage.rise .phone{transition:transform 1s .45s var(--ease),opacity .8s .45s var(--ease)}
+.stage.rise:not(.in) .sheet{transform:translateY(40px);opacity:0}
+.stage.rise:not(.in) .phone{transform:translateY(80px);opacity:0}
+
+/* ---------- mosaic ---------- */
+.life{padding:clamp(90px,10vw,140px) 0 clamp(60px,8vw,110px);background:var(--paper)}
+.life h2{margin-top:12px;font-size:clamp(38px,5.6vw,76px);line-height:1;font-weight:600;letter-spacing:-.045em}
+.life h2 em{font-style:normal;color:var(--action)}
+.mosaic{max-width:1280px;margin:clamp(34px,4vw,54px) auto 0;padding-inline:max(16px,3vw);
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(220px,21vw,290px);
+  gap:clamp(10px,1.2vw,16px);
+  grid-template-areas:"a a b c" "a a e f" "g h d d"}
+.m{position:relative;margin:0;border-radius:clamp(20px,2vw,28px);overflow:hidden}
+.m-a{grid-area:a}.m-b{grid-area:b}.m-c{grid-area:c}.m-d{grid-area:d}
+.m-e{grid-area:e}.m-f{grid-area:f}.m-g{grid-area:g}.m-h{grid-area:h}
+.m-photo img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;
+  transform:translateY(calc(var(--py,0) * 1px));will-change:transform}
+.m-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 22px 18px;
+  font-size:15px;font-weight:500;color:#fff;letter-spacing:-.01em;
+  background:linear-gradient(180deg,transparent,rgba(17,20,18,.55))}
+.m-tile{background:var(--bg);color:var(--ink,#fff);padding:clamp(18px,2vw,26px);
+  display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.m-tile:not([style*="--ink"]){--ink:#fff}
+.m-tile.on-light{--ink:#2A1C04}
+.m-tile b{font-size:clamp(20px,1.9vw,26px);line-height:1.08;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+.m-tile span{font-size:14.5px;line-height:1.4;color:var(--ink);opacity:.85}
+.m-k{position:absolute;top:clamp(18px,2vw,26px);left:clamp(18px,2vw,26px);font-size:12px;letter-spacing:.08em}
+.m-ans{display:inline-flex!important;align-items:center;gap:8px;align-self:flex-start;margin-top:8px;
+  height:34px;padding:0 14px 0 5px;border-radius:999px;background:rgba(255,255,255,.18);
+  font-weight:600;opacity:1!important}
+.m-ans i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-style:normal;font-size:12px;font-weight:700}
+.m-big{position:absolute;top:clamp(10px,1.4vw,18px);left:clamp(18px,2vw,26px);
+  font-size:clamp(64px,7vw,104px)!important;line-height:1;font-weight:600;letter-spacing:-.06em;opacity:1!important}
+.m-paw{position:absolute;top:clamp(18px,2vw,26px);left:clamp(18px,2vw,26px)}
+.m-ring{position:absolute;top:clamp(18px,2vw,26px);left:clamp(18px,2vw,26px);width:54px;height:54px;border-radius:50%;
+  background:conic-gradient(#2F6661 0 12.5%,#D9472B 0 25%,#DC9A27 0 37.5%,#E78A9B 0 50%,#7A8B5C 0 62.5%,#5E8CA7 0 75%,#9B6B9E 0 87.5%,#B5803F 0)!important;
+  -webkit-mask:radial-gradient(circle,transparent 15px,#000 16px);mask:radial-gradient(circle,transparent 15px,#000 16px);
+  animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+
+/* one shared reveal for the new sections */
+.rv{transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.js .rv:not(.in){opacity:0;transform:translateY(34px) scale(.97)}
+.js .m-b:not(.in) .m-ans{transform:scale(.6);opacity:0!important}
+.m-b .m-ans{transition:transform .5s .7s cubic-bezier(.3,1.6,.5,1),opacity .3s .7s}
+
+@media (max-width:900px){
+  .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(190px,44vw,260px);
+    grid-template-areas:"a a" "a a" "b c" "e f" "d d" "g h"}
+}
+@media (max-width:520px){
+  .m-tile b{font-size:19px}.m-tile span{font-size:13px}
+  .m-photo figcaption{font-size:13.5px;padding:36px 16px 14px}
+  .m-k{font-size:11px}
+}
+
+/* ---------- closing over the backyard ---------- */
+.closing.has-photo{position:relative;overflow:hidden;text-align:left;
+  min-height:min(96vh,900px);display:flex;align-items:flex-end;padding-bottom:clamp(48px,6vw,80px)}
+.closing-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%}
+.closing.has-photo::before{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(11,13,12,0) 30%,rgba(11,13,12,.55) 55%,rgba(11,13,12,.9) 100%),
+    linear-gradient(90deg,rgba(11,13,12,.5) 0%,rgba(11,13,12,0) 55%)}
+.closing.has-photo h2{font-size:clamp(38px,4.8vw,66px)}
+.closing.has-photo .wrap{position:relative;z-index:2;width:100%}
+.closing.has-photo h2{max-width:none}.closing.has-photo p{max-width:560px;margin-left:0}
+.closing.has-photo h2 em{color:#C9CEC8}
+.closing.has-photo p{color:#E1E3DF}
+.closing.has-photo .row{justify-content:flex-start}
+.closing-stores{margin-top:26px;display:flex;gap:14px;flex-wrap:wrap}
+.closing-stores img{height:45px;width:auto}
+@media (max-width:760px){
+  .closing.has-photo{align-items:flex-end;min-height:0;padding-top:62vw}
+  .closing-img{height:78vw;bottom:auto;object-position:70% 20%}
+  .closing.has-photo::before{background:linear-gradient(180deg,rgba(11,13,12,0) 0,rgba(11,13,12,0) 30vw,var(--night) 78vw)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .cinema{--p:1}
+  .chip{opacity:1}
+  .story{height:auto;--k:.75}
+  .story-pin{position:relative;height:auto;padding:clamp(80px,10vw,140px) 0}
+  .story-copy{display:block}
+  .story-a,.story-b{opacity:1;transform:none}
+  .story-b{margin-top:48px}
+  .thoughts .who{opacity:1;transform:none}
+  .js .rv:not(.in){opacity:1;transform:none}
+  .stage.rise:not(.in) .tablet,.stage.rise:not(.in) .sheet,.stage.rise:not(.in) .phone{transform:none;opacity:1}
+  .m-ring{animation:none}
+}
+</style>
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -809,8 +1012,8 @@ body.pop-open .sticky{transform:translateY(160%)!important}
     <b>New</b> Who&rsquo;s got it? is live
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke="#3A403C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
-  <h1 class="balance">The whole house, at a glance.</h1>
-  <p class="lede balance">Every calendar shows what&rsquo;s happening. homeroom shows <span class="loop"><span>who&rsquo;s got it</span><svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path id="heroLoop" d="M268 20C236 7 150 2 86 9 30 15 6 29 14 41c9 14 90 18 162 14 60-4 112-15 116-28 2-8-8-14-24-16"/></svg></span>.</p>
+  <h1 class="balance">Put the mental load <span class="down">down.</span></h1>
+  <p class="lede balance">Every practice, dinner, chore and vet visit, out of your head and in one place the whole house can see. Now everyone knows <span class="loop"><span>who&rsquo;s got it</span><svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path id="heroLoop" d="M268 20C236 7 150 2 86 9 30 15 6 29 14 41c9 14 90 18 162 14 60-4 112-15 116-28 2-8-8-14-24-16"/></svg></span>.</p>
   <div class="hero-ctas">
     <a class="btn js-start" href="https://app.homeroomforfamily.com"><span>Start your <span class="js-trial-days">7</span>-day free trial</span></a>
     <a class="btn ghost" href="#whos-got-it">See how it works
@@ -835,8 +1038,74 @@ body.pop-open .sticky{transform:translateY(160%)!important}
     </a>
   </div>
 
+  <!-- The photo is the hero now, and the product floats over it as the
+       notifications a family actually gets. It starts inset like a card and
+       opens to the full width of the window as you scroll, so the first
+       thing a visitor scrolls into is a family rather than a spreadsheet.
+       Stock photography: the chips say "Dad", never a name, so nobody in
+       the picture is presented as a customer. -->
+  <div class="cinema" id="cinema">
+    <div class="cinema-frame">
+      <img class="cinema-img" src="/photos/living-room-2000.webp"
+        srcset="/photos/living-room-1000.webp 1000w, /photos/living-room-2000.webp 2000w"
+        sizes="100vw" width="2000" height="1334" fetchpriority="high" decoding="async"
+        alt="A family playing in their living room on a slow afternoon, a little boy riding on his dad&rsquo;s back while his mom laughs">
+      <div class="cinema-shade" aria-hidden="true"></div>
+      <div class="chips" aria-hidden="true">
+        <div class="chip c1"><span class="chip-ic" style="background:#2F6661"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Soccer pickup &middot; 3:30</b><small>Dad&rsquo;s got it</small></span></div>
+        <div class="chip c2"><span class="chip-ic" style="background:#DC9A27"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M2.5 9.5h11M4 9.5c0-2.5 1.8-4.5 4-4.5s4 2 4 4.5M8 3.5v1.5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span><span><b>Tonight: tacos</b><small>Everything&rsquo;s already in the house</small></span></div>
+        <div class="chip c3"><span class="chip-ic" style="background:#B5803F"><svg viewBox="0 0 24 24" width="15" height="15"><ellipse cx="12" cy="15.5" rx="4.2" ry="3.6" fill="#fff"/><circle cx="6.2" cy="10" r="1.9" fill="#fff"/><circle cx="9.6" cy="6.4" r="1.9" fill="#fff"/><circle cx="14.4" cy="6.4" r="1.9" fill="#fff"/><circle cx="17.8" cy="10" r="1.9" fill="#fff"/></svg></span><span><b>Dog walked</b><small>7:40 AM &middot; checked off</small></span></div>
+        <div class="chip c4"><span class="chip-ic spectrum"></span><span><b>Family movie night</b><small>Friday &middot; everyone</small></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ THE STORY ============
+     The brand story in one scroll. It opens at night with the list one
+     person carries in their head, then every worry gets an owner (the
+     product's whole idea), and the photo underneath comes up out of the
+     dark. Pinned and scrubbed by scroll; with reduced motion it is simply
+     the finished state, all of it readable at once. -->
+<section class="story" id="story" aria-labelledby="story-h">
+  <div class="story-pin">
+    <div class="story-media" aria-hidden="true">
+      <img class="story-img blur" src="/photos/kitchen-kiss-1000.webp" width="1000" height="667" alt="" loading="lazy" decoding="async">
+      <img class="story-img clear" src="/photos/kitchen-kiss-2000.webp"
+        srcset="/photos/kitchen-kiss-1000.webp 1000w, /photos/kitchen-kiss-2000.webp 2000w" sizes="100vw"
+        width="2000" height="1334" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="story-shade" aria-hidden="true"></div>
+    <div class="wrap story-copy">
+      <div class="story-a">
+        <p class="story-time mono">9:47 PM</p>
+        <h2 id="story-h" class="balance">The house is asleep. Your brain isn&rsquo;t.</h2>
+        <ul class="thoughts" id="thoughts">
+          <li style="--c:#5E8CA7"><span class="q">Who&rsquo;s picking up from soccer Thursday?</span><span class="who"><i>D</i>Dad&rsquo;s got it</span></li>
+          <li style="--c:#DC9A27"><span class="q">Did anyone sign the field trip form?</span><span class="who"><i>N</i>Signed, 7:12 PM</span></li>
+          <li style="--c:#2F6661"><span class="q">We&rsquo;re out of milk. Again.</span><span class="who"><i>&#10003;</i>On the list</span></li>
+          <li style="--c:#B5803F"><span class="q">Has the dog had his heartworm pill?</span><span class="who"><i>&#10003;</i>Done this morning</span></li>
+          <li style="--c:#8A9088"><span class="q">The cleaners come Wednesday, right?</span><span class="who"><i>W</i>Wed &middot; 9 to 12</span></li>
+          <li style="--c:#D9472B"><span class="q">What is everyone eating tomorrow?</span><span class="who"><i>M</i>Mom cooks &middot; pasta</span></li>
+        </ul>
+      </div>
+      <div class="story-b">
+        <h2 class="balance">Then every worry has a name next to it.</h2>
+        <p>homeroom takes the list out of your head and puts it where the whole house can see it, with someone attached to every job. You stop being the family&rsquo;s memory, and you get to be here for this.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RELIEF ============ -->
+<section class="relief" id="relief" aria-labelledby="relief-h">
+  <div class="wrap relief-head rv">
+    <span class="kicker">THE NEXT MORNING</span>
+    <h2 id="relief-h" class="balance">One screen. The whole week. Nobody keeping score in their head.</h2>
+    <p class="lede balance">Practices, dinners, the vet, the cleaners, the party on Saturday. All of it in one place, in everyone&rsquo;s own colour, on every phone and the kitchen wall. You see the week coming instead of finding out at 3:25.</p>
+  </div>
   <!-- device composition -->
-  <div class="stage">
+  <div class="stage rise">
     <div class="tablet">
       <div class="tablet-screen">
         <div class="wk-head">
@@ -975,7 +1244,7 @@ body.pop-open .sticky{transform:translateY(160%)!important}
       </div>
     </div>
   </div>
-</header>
+</section>
 
 <!-- ============ THE LOAD ============ -->
 <section class="night" id="whos-got-it">
@@ -1005,6 +1274,58 @@ body.pop-open .sticky{transform:translateY(160%)!important}
     </div>
 
     <p class="foot">Everyone gets a color. The dog has a calendar column. We are not sorry.</p>
+  </div>
+</section>
+
+<!-- ============ WHAT YOU GET BACK ============
+     The photo mosaic. Photos and the family's own colours share one grid,
+     the way a good gift guide mixes product and colour, so the page reads
+     as people first and app second. Captions describe moments, never
+     customers: these are stock photos. -->
+<section class="life" id="life" aria-labelledby="life-h">
+  <div class="wrap life-head rv">
+    <span class="kicker">WHAT YOU GET BACK</span>
+    <h2 id="life-h" class="balance">Less keeping track. <em>More of this.</em></h2>
+  </div>
+  <div class="mosaic">
+    <figure class="m m-photo m-a rv"><img src="/photos/floor-play-1000.webp"
+      srcset="/photos/floor-play-1000.webp 1000w, /photos/floor-play-2000.webp 2000w" sizes="(max-width:760px) 100vw, 50vw"
+      width="2000" height="1334" loading="lazy" decoding="async" alt="Parents on the living room floor with their two small children, playing with a xylophone and blocks">
+      <figcaption>Saturday morning, with nothing to remember.</figcaption></figure>
+    <div class="m m-tile m-b rv" style="--bg:#2F6661">
+      <span class="m-k mono">THU &middot; 3:30</span>
+      <b>Who&rsquo;s got pickup?</b>
+      <span class="m-ans"><i style="background:#fff;color:#2F6661">D</i>Dad&rsquo;s got it.</span>
+    </div>
+    <div class="m m-tile m-c on-light rv" style="--bg:#DC9A27">
+      <span class="m-k mono">MEALS</span>
+      <b>Tuesday is tacos.</b>
+      <span>And the grocery list wrote itself.</span>
+    </div>
+    <div class="m m-tile m-e rv" style="--bg:#E78A9B;--ink:#3B1620">
+      <span class="m-big mono">15</span>
+      <b>days of reading in a row.</b>
+      <span>Up on the wins wall, where everyone saw it.</span>
+    </div>
+    <div class="m m-tile m-f rv" style="--bg:#8F631C">
+      <svg class="m-paw" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4.2" ry="3.6" fill="#fff"/><circle cx="6.2" cy="10" r="1.9" fill="#fff"/><circle cx="9.6" cy="6.4" r="1.9" fill="#fff"/><circle cx="14.4" cy="6.4" r="1.9" fill="#fff"/><circle cx="17.8" cy="10" r="1.9" fill="#fff"/></svg>
+      <b>The dog gets a color too.</b>
+      <span>Walks, meals, the vet. Never forgotten.</span>
+    </div>
+    <div class="m m-tile m-g rv" style="--bg:#111412">
+      <span class="m-ring spectrum" aria-hidden="true"></span>
+      <b>Everyone gets their own color.</b>
+      <span>So a glance tells you whose day it is.</span>
+    </div>
+    <div class="m m-tile m-h rv" style="--bg:#7E5582">
+      <span class="m-k mono">WED &middot; 9&ndash;12</span>
+      <b>The cleaners are on the calendar.</b>
+      <span>So are the nail tech, the tutor and the grocery delivery.</span>
+    </div>
+    <figure class="m m-photo m-d rv"><img src="/photos/shoulders-sofa-1000.webp"
+      srcset="/photos/shoulders-sofa-1000.webp 1000w, /photos/shoulders-sofa-2000.webp 2000w" sizes="(max-width:760px) 100vw, 50vw"
+      width="2000" height="1333" loading="lazy" decoding="async" alt="A dad laughing on the sofa with his daughter on his shoulders and her mom beside them">
+      <figcaption>The evening you used to spend on logistics.</figcaption></figure>
   </div>
 </section>
 
@@ -1429,14 +1750,22 @@ body.pop-open .sticky{transform:translateY(160%)!important}
 </section>
 
 <!-- ============ CLOSING ============ -->
-<section class="closing">
+<section class="closing has-photo">
+  <img class="closing-img" src="/photos/backyard-2000.webp"
+    srcset="/photos/backyard-1000.webp 1000w, /photos/backyard-2000.webp 2000w" sizes="100vw"
+    width="2000" height="1133" loading="lazy" decoding="async"
+    alt="A dad outside with his daughter on his shoulders, both arms up, and her mom laughing beside them">
   <div class="wrap">
-    <span class="kicker" style="color:#7E857E">TEN MINUTES FROM NOW</span>
+    <span class="kicker" style="color:#C9CEC8">TEN MINUTES FROM NOW</span>
     <h2 style="margin-top:14px" class="balance">Out of your head. <em>Onto every screen.</em></h2>
-    <p>Set up your household tonight. By tomorrow morning, the whole house knows the plan.</p>
+    <p>Set up your household tonight. By tomorrow morning, the whole house knows the plan, and you get your evenings back.</p>
     <div class="row">
       <a class="btn js-start" href="https://app.homeroomforfamily.com">Start your free trial</a>
       <button class="btn ghost js-share">Send this to your partner or co-parent</button>
+    </div>
+    <div class="closing-stores">
+      <a class="badge-link" href="https://apps.apple.com/app/apple-store/id6827345668?pt=129308936&amp;ct=site&amp;mt=8" aria-label="Download homeroom on the App Store"><img src="appstore-badge-white.svg" alt="Download on the App Store" width="135" height="45"></a>
+      <a class="badge-link" href="https://play.google.com/store/apps/details?id=com.homeroomforfamily.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Devergreen" aria-label="Get homeroom on Google Play"><img src="googleplay-badge.png" alt="Get it on Google Play" width="152" height="45"></a>
     </div>
   </div>
 </section>
@@ -1635,6 +1964,73 @@ body.pop-open .sticky{transform:translateY(160%)!important}
 
   all('.js-start').forEach(function (a) { a.href = CONFIG.appUrl; });
   all('.js-trial-days').forEach(function (e) { e.textContent = CONFIG.trialDays; });
+
+  /* ── Carry an arriving ?c= tag through to the stores ──────────────
+     Until now this page's four store badges were hardcoded to ct=site and
+     utm_source=site. That is right for somebody who found the site on their
+     own and wrong for everybody sent here by a person or a campaign: their
+     install was reported as generic site traffic, so the channel that earned
+     it got no credit.
+
+     /get already does this. It is a download page though, with no answer to
+     "what is this", which is right behind an ad and wrong behind a text from
+     a friend. Teaching this page the same tag means a personal link can go
+     somewhere that explains homeroom first and still be attributed.
+
+     The lists are deliberately the same as /get's and have to stay that way.
+     Both pages are static files with no build step and no shared module, so
+     there is nothing that can enforce it: a tag added to one and not the
+     other is silently reported as site here and press-page there. Checked
+     by check.py, which fails if the two TAGS lists drift apart. */
+  var TAGS = ['dc-tv','clt-tv','molette','black-business','parenting',
+              'threads','creators','swap','press-page','sticky','site','f3',
+              'tiktok'];
+  var MEDIUMS = ['press','paid_social','social','referral','website','email'];
+  var MEDIUM_BY_TAG = {
+    tiktok: 'paid_social', threads: 'social', creators: 'social',
+    f3: 'referral', sticky: 'website', site: 'website'
+  };
+  var CHRISTMAS_PUSH = ['dc-tv','clt-tv','molette','black-business',
+                        'parenting','threads','creators','swap','press-page'];
+
+  (function tagStoreLinks() {
+    function param(name) {
+      var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(window.location.search);
+      return m ? decodeURIComponent(m[1]).toLowerCase().trim() : '';
+    }
+
+    // An unknown tag is never trusted through to a store URL, because anyone
+    // can type this query string. No tag and an unrecognised tag both mean
+    // 'site', which is what the markup already says, so this leaves the page
+    // exactly as it shipped rather than guessing.
+    var c = param('c');
+    if (!c || TAGS.indexOf(c) === -1) return;
+
+    var m = param('m');
+    var med = (m && MEDIUMS.indexOf(m) !== -1) ? m : (MEDIUM_BY_TAG[c] || 'website');
+    var cmp = param('cmp').replace(/[^a-z0-9-]/g, '').slice(0, 40) ||
+              (CHRISTMAS_PUSH.indexOf(c) === -1 ? 'evergreen' : 'christmas-2026');
+
+    var apple = 'https://apps.apple.com/app/apple-store/id6827345668' +
+                '?pt=129308936&ct=' + encodeURIComponent(c) + '&mt=8';
+    var play  = 'https://play.google.com/store/apps/details?id=com.homeroomforfamily.app' +
+                '&referrer=' + encodeURIComponent(
+                  'utm_source=' + c + '&utm_medium=' + med + '&utm_campaign=' + cmp);
+
+    all('.badge-link').forEach(function (a) {
+      if (a.href.indexOf('apps.apple.com') !== -1) a.href = apple;
+      else if (a.href.indexOf('play.google.com') !== -1) a.href = play;
+    });
+
+    // The sticky bar routes through /get, which does its own detection. It is
+    // tagged c=sticky so the site's own button can be told apart on an
+    // untagged visit. On a tagged visit the source is what matters, not which
+    // button got used, so the arriving tag wins and f3 traffic stays in one
+    // row instead of splitting across f3 and sticky.
+    var sg = $('sticky-get');
+    if (sg) sg.href = '/get?c=' + encodeURIComponent(c) +
+                      (m ? '&m=' + encodeURIComponent(m) : '');
+  }());
 
   // ── Nav shadow, and Pepper walking the page ─────────────
   var navbar = $('navbar'), prog = $('progress'), progFill = $('progFill'), progPaw = $('progPaw');
@@ -2160,15 +2556,86 @@ body.pop-open .sticky{transform:translateY(160%)!important}
   }
 
   var sticky = $('sticky');
-  if ('IntersectionObserver' in window && stage) {
+  var stickyAnchor = $('cinema') || stage;
+  if ('IntersectionObserver' in window && stickyAnchor) {
     new IntersectionObserver(function (es) {
       var e = es[0];
       sticky.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0);
-    }).observe(stage);
+    }).observe(stickyAnchor);
     new IntersectionObserver(function (es) {
       if (es[0].isIntersecting) sticky.classList.remove('show');
     }, { threshold: .3 }).observe($('pricing'));
   }
+})();
+</script>
+<script>
+/* People on the page: the scroll-driven pieces. Everything here only writes
+   custom properties and classes; the CSS decides what they look like, and
+   with reduced motion the CSS ignores them and shows the finished state. */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+  var ease = function (t) { return t * t * (3 - 2 * t); };
+
+  // Reveal once. Cheap, and the only thing that runs with reduced motion,
+  // because there the CSS already shows everything in place.
+  var reveals = all('.rv, .stage.rise');
+  if (!('IntersectionObserver' in window) || reduce) {
+    reveals.forEach(function (e) { e.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target, i = reveals.indexOf(el);
+        if (el.classList.contains('m')) el.style.transitionDelay = ((i % 4) * 90) + 'ms';
+        el.classList.add('in'); io.unobserve(el);
+      });
+    }, { threshold: .18, rootMargin: '0px 0px -6% 0px' });
+    reveals.forEach(function (e) { io.observe(e); });
+  }
+  if (reduce) return;
+
+  var cinema = document.getElementById('cinema');
+  var story = document.getElementById('story');
+  var thoughts = all('#thoughts li');
+  var photos = all('.m-photo img');
+  var ticking = false;
+
+  function frame() {
+    ticking = false;
+    var vh = window.innerHeight;
+
+    if (cinema) {
+      var r = cinema.getBoundingClientRect();
+      // 0 while the frame's top sits low in the window, 1 once it has
+      // travelled most of the way to the top.
+      cinema.style.setProperty('--p', ease(clamp((vh * .92 - r.top) / (vh * .75))).toFixed(4));
+    }
+
+    if (story) {
+      var s = story.getBoundingClientRect();
+      var p = clamp(-s.top / (s.height - vh));
+      // Worries get their owner one at a time, between 12% and 55%...
+      thoughts.forEach(function (li, i) {
+        li.classList.toggle('got', p > .12 + i * .075);
+      });
+      // ...then the photo comes up out of the dark.
+      story.style.setProperty('--k', ease(clamp((p - .62) / .28)).toFixed(4));
+    }
+
+    photos.forEach(function (img) {
+      var b = img.parentNode.getBoundingClientRect();
+      if (b.bottom < 0 || b.top > vh) return;
+      var c = (b.top + b.height / 2 - vh / 2) / vh;   // -1..1 around the middle
+      img.style.setProperty('--py', (c * -28).toFixed(1));
+    });
+  }
+  function request() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request);
+  frame();
 })();
 </script>
 </body>
