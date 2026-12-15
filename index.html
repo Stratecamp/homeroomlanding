@@ -3,24 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>homeroom · the family command center</title>
-<meta name="description" content="Every calendar shows you what's happening. homeroom shows you who's got it. Schedules, chores, dinners and groceries for the whole house, color-coded by person, on every phone and the kitchen wall.">
+<title>homeroom: shared family calendar, chores and meal planner app</title>
+<meta name="description" content="Put the mental load down. homeroom puts every practice, dinner, chore and vet visit in one place the whole house can see, color-coded by person, with a name next to every job. iPhone and Android.">
+<meta name="apple-itunes-app" content="app-id=6827345668">
 <meta name="theme-color" content="#FCFAF4">
 <meta name="color-scheme" content="light">
-<meta property="og:title" content="homeroom · the family command center">
-<meta property="og:description" content="Every calendar shows you what's happening. homeroom shows you who's got it. On every phone, every computer, and the kitchen wall.">
+<meta property="og:title" content="homeroom · Put the mental load down">
+<meta property="og:description" content="Every practice, dinner, chore and vet visit, out of your head and in one place the whole house can see. Free for 7 days on iPhone and Android.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://homeroomforfamily.com/">
-<meta property="og:image" content="https://homeroomforfamily.com/og-image.png">
+<meta property="og:image" content="https://homeroomforfamily.com/og-family.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="homeroom, the family command center: a phone showing today for one family, color-coded by person, with an unanswered Who's got it?">
+<meta property="og:image:alt" content="A family laughing together in their living room, with the headline Put the mental load down and the homeroom wordmark">
 <meta property="og:site_name" content="homeroom">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="homeroom · the family command center">
-<meta name="twitter:description" content="Every calendar shows you what's happening. homeroom shows you who's got it.">
-<meta name="twitter:image" content="https://homeroomforfamily.com/og-image.png">
+<meta name="twitter:title" content="homeroom · Put the mental load down">
+<meta name="twitter:description" content="Every practice, dinner, chore and vet visit, out of your head and in one place the whole house can see.">
+<meta name="twitter:image" content="https://homeroomforfamily.com/og-family.jpg">
 <link rel="canonical" href="https://homeroomforfamily.com/">
+<!-- Structured data, so search shows homeroom as an app with its price.
+     No aggregateRating yet: add it once the App Store count is large
+     enough to show on the page as well (see README, "Waiting on"). -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"homeroom","alternateName":"homeroom for family",
+ "applicationCategory":"LifestyleApplication","operatingSystem":"iOS, Android, Web",
+ "description":"A shared family calendar, chore chart, meal planner and grocery list, color-coded by person, with a name next to every job.",
+ "url":"https://homeroomforfamily.com/","downloadUrl":["https://apps.apple.com/app/id6827345668","https://play.google.com/store/apps/details?id=com.homeroomforfamily.app"],
+ "offers":[{"@type":"Offer","price":"12.99","priceCurrency":"USD","name":"Monthly"},{"@type":"Offer","price":"99.00","priceCurrency":"USD","name":"Yearly"}]}
+</script>
 <link rel="icon" href="/favicon-32.png" sizes="32x32">
 <link rel="icon" href="/favicon-16.png" sizes="16x16">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -694,48 +705,75 @@ footer{background:var(--paper);padding:48px 0 56px;border-top:1px solid var(--li
 .foot .links a{color:var(--muted)}
 .foot .c{color:var(--soft)}
 
-/* ---------- the pop-ups: moments from a homeroom house ---------- */
-/* Same four cards as before, rebuilt as the glass sheet the hero
-   uses, so the thing that interrupts you looks like the thing you
-   were already looking at. */
-.pop{position:fixed;left:24px;bottom:24px;z-index:55;width:360px;max-width:calc(100vw - 32px);
-  padding:20px 18px 16px;border-radius:26px;overflow:hidden;
-  background:rgba(252,250,244,.93);
-  backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);
-  border:1px solid rgba(255,255,255,.8);
-  box-shadow:0 1px 0 rgba(255,255,255,.9) inset, var(--lift);
-  opacity:0;transform:translateY(16px) scale(.98);pointer-events:none;
-  transition:opacity .28s ease, transform .28s cubic-bezier(.2,.8,.2,1)}
-.pop.show{opacity:1;transform:none;pointer-events:auto}
-.pop .band{position:absolute;top:0;left:0;right:0;height:4px}
-.pop .x{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;
-  border:0;background:rgba(17,20,18,.06);color:var(--muted);cursor:pointer;
-  font-size:14px;line-height:1;display:grid;place-items:center}
-.pop .x:hover{background:rgba(17,20,18,.12);color:var(--ink)}
-.pop .lab{font-size:12px;font-weight:600;letter-spacing:.05em;padding-right:28px}
-.pop .phd{margin-top:6px;font-size:19px;font-weight:600;letter-spacing:-.022em;line-height:1.2}
-.pop .psub{margin-top:7px;font-size:14px;line-height:1.45;color:var(--muted)}
-.pop .pchip{margin-top:13px;display:inline-flex;align-items:center;gap:8px;height:34px;
-  padding:0 14px 0 5px;border-radius:999px;background:rgba(255,255,255,.86);
-  font-size:13px;font-weight:500;color:var(--body);max-width:100%}
-.pop .pchip .dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
-  color:#fff;font-size:10px;font-weight:600;flex:none}
-.pop .act{margin-top:14px;width:100%;height:44px;border:0;border-radius:999px;color:#fff;
-  font-size:15px;font-weight:600;cursor:pointer;transition:filter .15s}
-.pop .act:hover{filter:brightness(1.07)}
-.pop .act.done{background:var(--sunk)!important;color:var(--muted);cursor:default}
-.pop .more{display:block;margin-top:11px;text-align:center;font-size:13px;font-weight:500;color:var(--teal)}
-.pop-again{position:fixed;right:24px;bottom:24px;z-index:54;width:54px;height:54px;border-radius:50%;
-  border:1px solid rgba(255,255,255,.8);background:rgba(252,250,244,.92);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  box-shadow:var(--lift);cursor:pointer;display:none;font-size:22px;
-  transition:transform .15s}
-.pop-again:hover{transform:scale(1.08) rotate(-8deg)}
+/* ---------- the helper: answers before the download ---------- */
+/* Replaces the "moments from a homeroom house" cards, which showed a
+   pretend family and did not convert. This answers the questions people
+   ask before they install, in a sentence each, and every answer ends on
+   the download. Scripted, not AI: no server, no third party, nothing a
+   visitor types leaves the page. */
+.helper-btn{position:fixed;right:24px;bottom:24px;z-index:54;display:flex;align-items:center;gap:10px;
+  height:54px;padding:0 20px 0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.8);
+  background:rgba(252,250,244,.94);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:var(--lift);cursor:pointer;font:600 15px/1 inherit;font-family:inherit;color:var(--ink);
+  opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.helper-btn.show{opacity:1;transform:none;pointer-events:auto}
+.helper-btn img{width:38px;height:38px;border-radius:50%}
+.helper-btn:hover{transform:translateY(-2px)}
+.helper-tease{position:fixed;right:24px;bottom:90px;z-index:54;max-width:270px;padding:14px 16px;border-radius:18px 18px 6px 18px;
+  background:var(--ink);color:#fff;font-size:15px;line-height:1.4;box-shadow:var(--lift);cursor:pointer;
+  opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+.helper-tease.show{opacity:1;transform:none;pointer-events:auto}
+.helper{position:fixed;right:24px;bottom:24px;z-index:56;width:390px;max-width:calc(100vw - 24px);
+  height:min(620px,calc(100svh - 48px));display:flex;flex-direction:column;border-radius:26px;overflow:hidden;
+  background:var(--paper);border:1px solid var(--line-2);box-shadow:0 40px 90px -30px rgba(17,20,18,.45);
+  opacity:0;transform:translateY(18px) scale(.98);transform-origin:bottom right;pointer-events:none;
+  transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.helper.open{opacity:1;transform:none;pointer-events:auto}
+.helper-top{display:flex;align-items:center;gap:12px;padding:16px 16px 14px;border-bottom:1px solid var(--line)}
+.helper-top img{width:40px;height:40px;border-radius:50%}
+.helper-top b{display:block;font-size:16px;color:var(--ink);letter-spacing:-.01em}
+.helper-top span{font-size:13px;color:var(--muted)}
+.helper-top .x{margin-left:auto;width:34px;height:34px;border-radius:50%;border:0;background:rgba(17,20,18,.06);
+  color:var(--muted);cursor:pointer;font-size:14px;display:grid;place-items:center}
+.helper-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.hm{max-width:86%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.45;animation:hmIn .25s ease both}
+.hm.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);color:var(--body);border-bottom-left-radius:6px}
+.hm.me{align-self:flex-end;background:var(--teal);color:#fff;border-bottom-right-radius:6px}
+.hm a.hm-cta{display:flex;align-items:center;justify-content:center;margin-top:10px;height:42px;border-radius:999px;
+  background:var(--action);color:#fff;font-weight:600;text-decoration:none;font-size:15px}
+.hm a.hm-cta:hover{filter:brightness(1.07);color:#fff}
+.hm .hm-alt{display:block;margin-top:8px;text-align:center;font-size:13px;color:var(--teal)}
+.hm .hm-qr{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:13px;color:var(--muted)}
+.hm .hm-qr img{width:72px;height:72px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.hm.typing{display:flex;gap:4px;padding:14px}
+.hm.typing i{width:7px;height:7px;border-radius:50%;background:#B9BDB6;animation:hmDot 1s infinite}
+.hm.typing i:nth-child(2){animation-delay:.15s}.hm.typing i:nth-child(3){animation-delay:.3s}
+@keyframes hmIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes hmDot{0%,80%,100%{opacity:.35}40%{opacity:1}}
+.helper-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+.helper-chips button{border:1px solid var(--line-3);background:#fff;color:var(--ink);border-radius:999px;
+  padding:8px 13px;font:500 14px/1.2 inherit;font-family:inherit;cursor:pointer;text-align:left}
+.helper-chips button:hover{border-color:var(--teal);color:var(--teal)}
+.helper-form{display:flex;gap:8px;padding:12px 16px 16px;border-top:1px solid var(--line)}
+.helper-form input{flex:1;min-width:0;height:44px;border-radius:999px;border:1px solid var(--line-3);
+  padding:0 16px;font:400 16px inherit;font-family:inherit;background:#fff;color:var(--ink)}
+.helper-form input:focus{outline:2px solid var(--teal);outline-offset:1px}
+.helper-form button{height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:#fff;
+  font:600 14px inherit;font-family:inherit;cursor:pointer}
+@media (max-width:760px){
+  .helper-btn{right:14px;bottom:84px;height:48px;padding:0 6px;width:48px;justify-content:center}
+  .helper-btn .lbl{display:none}
+  .helper-btn img{width:36px;height:36px}
+  .helper-tease{right:14px;bottom:142px}
+  .helper{right:0;left:0;bottom:0;width:auto;max-width:none;height:min(86svh,640px);border-radius:24px 24px 0 0}
+}
+@media (max-width:760px){.helper-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:12px}.helper-chips button{flex:none;white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){.hm,.hm.typing i{animation:none}}
 #confetti{position:fixed;inset:0;z-index:56;pointer-events:none}
 
 /* mobile sticky CTA */
 .sticky{display:none}
-body.pop-open .sticky{transform:translateY(160%)!important}
+body.helper-open .sticky{transform:translateY(160%)!important}
 
 /* ---------- responsive ---------- */
 @media (max-width:980px){
@@ -761,7 +799,6 @@ body.pop-open .sticky{transform:translateY(160%)!important}
 @media (max-width:620px){
   .navcta .signin{display:none}
   .pop{left:12px;right:12px;width:auto;bottom:12px}
-  .pop-again{right:14px;bottom:96px;width:48px;height:48px;font-size:19px}
   .sticky{display:block;position:fixed;left:14px;right:14px;bottom:14px;z-index:45;
     transform:translateY(160%);transition:transform .3s}
   .sticky.show{transform:none}
@@ -1045,6 +1082,91 @@ body.pop-open .sticky{transform:translateY(160%)!important}
 .foot-students a:hover b{color:var(--teal)}
 @media (prefers-reduced-motion:reduce){.js .gal:not(.in) .dev{--rise:1}}
 
+/* ---------- download first, and motion all the way down (Dec 2026) ---------- */
+.alt-web{display:none;margin:12px 0 0;font-size:14.5px;color:var(--muted)}
+.alt-web a{color:var(--teal);font-weight:500}
+html.is-phone .alt-web{display:block}
+.hero-qr{display:none;align-items:center;gap:10px;margin-left:6px;padding:6px 12px 6px 6px;border-radius:14px;
+  background:#fff;border:1px solid var(--line-2);text-decoration:none;color:var(--muted);font-size:12.5px;line-height:1.3;text-align:left}
+.hero-qr img{width:58px;height:58px;display:block}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){html:not(.is-phone) .hero-qr{display:inline-flex}}
+.hero-proof{margin:16px auto 0;font-size:14px;color:var(--muted);display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.hero-proof .stars{color:#DC9A27;letter-spacing:1px;font-size:15px}
+.hero-proof .dot{color:#C9CEC8}
+
+/* mid-page download band, with the week ticking past */
+.dl-band{background:var(--ink);color:#fff;overflow:hidden;padding:clamp(56px,7vw,88px) 0 0}
+.dl-in{max-width:1280px;margin:0 auto;padding-inline:max(16px,3vw);display:grid;grid-template-columns:minmax(0,1.2fr) auto;gap:28px 48px;align-items:center}
+.dl-band h2{font-size:clamp(32px,4.2vw,56px);line-height:1.02;font-weight:600;letter-spacing:-.045em;margin:0;color:#fff}
+.dl-band h2 em{font-style:normal;color:#F0A08C}
+.dl-band p{margin:14px 0 0;font-size:clamp(16px,1.5vw,19px);color:#C9CEC8;max-width:52ch}
+.dl-act{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.dl-act .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.dl-act .badge-link img{height:46px;width:auto;display:block}
+.dl-act .qr{display:none;align-items:center;gap:12px;font-size:13px;color:#C9CEC8;line-height:1.35;text-decoration:none}
+.dl-act .qr img{width:76px;height:76px;padding:7px;background:#fff;border-radius:14px}
+@media (hover:hover) and (pointer:fine){html:not(.is-phone) .dl-act .qr{display:flex}}
+.ticker{margin-top:clamp(40px,5vw,64px);padding:18px 0 22px;border-top:1px solid rgba(255,255,255,.08);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker-row{display:flex;gap:12px;width:max-content;animation:tick 48s linear infinite}
+.ticker-row .tk{margin-right:0}
+.ticker-row.b{margin-top:12px;animation-duration:62s;animation-direction:reverse}
+.ticker:hover .ticker-row{animation-play-state:paused}
+.tk{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 16px 0 6px;border-radius:999px;
+  background:rgba(255,255,255,.07);font-size:14.5px;color:#E9ECE8;white-space:nowrap}
+.tk i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:600;color:#fff}
+.tk s{text-decoration:none;color:#8F978F}
+@keyframes tick{to{transform:translateX(calc(-50% - 6px))}}
+@media (max-width:860px){.dl-in{grid-template-columns:1fr}}
+
+/* testimonials arrive one at a time, slightly tilted, and settle */
+.js .quotes .quote{transition:opacity .8s var(--ease),transform .9s var(--ease),box-shadow .3s}
+.js .quotes:not(.in) .quote{opacity:0;transform:translateY(46px) rotate(var(--tilt,-1.5deg))}
+.quotes .quote:nth-child(2){--tilt:1.5deg;transition-delay:.12s}
+.quotes .quote:nth-child(3){--tilt:-1deg;transition-delay:.24s}
+.quotes .quote:nth-child(4){--tilt:1deg;transition-delay:.36s}
+.quotes.in .quote:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(17,20,18,.3);transition-delay:0s}
+.quotes.in .quote .who i{animation:ping 2.4s 1.2s ease-out 2}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(17,20,18,.25)}100%{box-shadow:0 0 0 10px rgba(17,20,18,0)}}
+
+/* the phone in Get the app rises as the band scrolls in */
+.js .install-art img{transform:translateY(calc((1 - var(--ia,1)) * 90px))}
+.js .after > div{transition:opacity .7s var(--ease),transform .8s var(--ease)}
+.js .after:not(.in) > div{opacity:0;transform:translateY(20px)}
+.after > div:nth-child(2){transition-delay:.12s}.after > div:nth-child(3){transition-delay:.24s}
+
+/* pricing: the whole house pops in, the price flips when the plan changes */
+.house-row{display:flex;align-items:center;margin:2px 0 16px}
+.house-row i{flex:none;width:34px;height:34px;border-radius:50%;margin-right:-8px;border:2px solid var(--card);display:grid;place-items:center;
+  font-style:normal;font-size:12px;font-weight:600;color:#fff;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.house-row span{margin-left:18px;font-size:13.5px;color:var(--muted);white-space:nowrap}
+.js .plan:not(.in) .house-row i{transform:scale(0);opacity:0}
+.house-row i:nth-child(2){transition-delay:.08s}.house-row i:nth-child(3){transition-delay:.16s}.house-row i:nth-child(4){transition-delay:.24s}
+.house-row i:nth-child(5){transition-delay:.32s}.house-row i:nth-child(6){transition-delay:.40s}.house-row i:nth-child(7){transition-delay:.48s}
+.house-row i:nth-child(8){transition-delay:.56s}
+.amount.flip .n,.amount.flip .per{display:inline-block;animation:flip .45s var(--ease)}
+@keyframes flip{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
+
+/* FAQ answers ease open, questions arrive in a stagger */
+.qa details[open] .a{animation:qaIn .35s var(--ease)}
+@keyframes qaIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.js .qa details{transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.js .qa:not(.in) details{opacity:0;transform:translateY(16px)}
+.qa details:nth-child(2){transition-delay:.05s}.qa details:nth-child(3){transition-delay:.1s}.qa details:nth-child(4){transition-delay:.15s}
+.qa details:nth-child(5){transition-delay:.2s}.qa details:nth-child(6){transition-delay:.25s}.qa details:nth-child(7){transition-delay:.3s}
+.qa details:nth-child(n+8){transition-delay:.35s}
+
+/* closing: the backyard drifts closer as you reach the end */
+.js .closing-img{transform:scale(calc(1.14 - var(--cz,0) * .14));transform-origin:50% 30%}
+.js .closing.has-photo .wrap > *{transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.js .closing.has-photo:not(.in) .wrap > *{opacity:0;transform:translateY(24px)}
+.closing.has-photo .wrap > :nth-child(2){transition-delay:.1s}.closing.has-photo .wrap > :nth-child(3){transition-delay:.2s}
+.closing.has-photo .wrap > :nth-child(4){transition-delay:.3s}.closing.has-photo .wrap > :nth-child(5){transition-delay:.4s}
+@media (prefers-reduced-motion:reduce){
+  .ticker-row{animation:none}.js .install-art img,.js .closing-img{transform:none}
+  .quotes.in .quote .who i{animation:none}
+}
+
 /* ---------- closing over the backyard ---------- */
 .closing.has-photo{position:relative;overflow:hidden;text-align:left;
   min-height:min(96vh,900px);display:flex;align-items:flex-end;padding-bottom:clamp(48px,6vw,80px)}
@@ -1104,7 +1226,7 @@ body.pop-open .sticky{transform:translateY(160%)!important}
     </div>
     <div class="navcta">
       <a class="signin js-start" href="https://app.homeroomforfamily.com">Sign in</a>
-      <a class="btn sm js-start" href="https://app.homeroomforfamily.com">Start free trial</a>
+      <a class="btn sm js-start js-get" data-c="nav" data-label="Get the app" href="https://app.homeroomforfamily.com">Start free trial</a>
     </div>
   </nav>
 </div>
@@ -1120,10 +1242,11 @@ body.pop-open .sticky{transform:translateY(160%)!important}
   <h1 class="balance">Put the mental load <span class="down">down.</span></h1>
   <p class="lede balance">Every practice, dinner, chore and vet visit, out of your head and in one place the whole house can see. Now everyone knows <span class="loop"><span>who&rsquo;s got it</span><svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path id="heroLoop" d="M268 20C236 7 150 2 86 9 30 15 6 29 14 41c9 14 90 18 162 14 60-4 112-15 116-28 2-8-8-14-24-16"/></svg></span>.</p>
   <div class="hero-ctas">
-    <a class="btn js-start" href="https://app.homeroomforfamily.com"><span>Start your <span class="js-trial-days">7</span>-day free trial</span></a>
+    <a class="btn js-start js-get" data-c="hero" data-label="Download homeroom free" href="https://app.homeroomforfamily.com"><span>Start your <span class="js-trial-days">7</span>-day free trial</span></a>
     <a class="btn ghost" href="#whos-got-it">See how it works
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
+  <p class="alt-web">Rather use a computer? <a class="js-start" href="https://app.homeroomforfamily.com">Start in your browser</a></p>
   <p class="fineprint js-fine"></p>
 
   <!-- Store badges above the fold. The hero's primary button opens the web
@@ -1141,7 +1264,12 @@ body.pop-open .sticky{transform:translateY(160%)!important}
     <a class="badge-link" href="https://play.google.com/store/apps/details?id=com.homeroomforfamily.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Devergreen" aria-label="Get homeroom on Google Play">
       <img src="googleplay-badge.png" alt="Get it on Google Play" width="152" height="45">
     </a>
+    <a class="hero-qr" href="/get?c=qr" aria-label="Scan with your phone's camera to download homeroom">
+      <img src="qr-get.svg" alt="" width="58" height="58">
+      <span>Scan with your<br>phone&rsquo;s camera</span>
+    </a>
   </div>
+  <p class="hero-proof"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Rated 5.0 on the App Store <span class="dot" aria-hidden="true">&middot;</span> No ads, no tracking, never sold</p>
 
   <!-- The photo is the hero now, and the product floats over it as the
        notifications a family actually gets. It starts inset like a card and
@@ -1655,6 +1783,29 @@ body.pop-open .sticky{transform:translateY(160%)!important}
   </div>
 </section>
 
+<!-- ============ DOWNLOAD BAND ============
+     Halfway down, for the people who are already convinced. -->
+<section class="dl-band" aria-labelledby="dl-h">
+  <div class="dl-in rv">
+    <div>
+      <h2 id="dl-h" class="balance">Seen enough? <em>Try it on this week.</em></h2>
+      <p>7 days free. One plan for the whole house, $99 a year. Set it up tonight and the house knows the plan by breakfast.</p>
+    </div>
+    <div class="dl-act">
+      <div class="row">
+        <a class="badge-link" href="https://apps.apple.com/app/apple-store/id6827345668?pt=129308936&amp;ct=site&amp;mt=8" aria-label="Download homeroom on the App Store"><img src="appstore-badge-white.svg" alt="Download on the App Store" width="138" height="46"></a>
+        <a class="badge-link" href="https://play.google.com/store/apps/details?id=com.homeroomforfamily.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Devergreen" aria-label="Get homeroom on Google Play"><img src="googleplay-badge.png" alt="Get it on Google Play" width="155" height="46"></a>
+      </div>
+      <a class="qr" href="/get?c=qr"><img src="qr-get.svg" alt="" width="76" height="76"><span>On a computer? Point your<br>phone&rsquo;s camera here.</span></a>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-row"><span class="tk"><i style="background:#2F6661">D</i>Soccer pickup, 3:30 <s>&middot; Dad&rsquo;s got it</s></span><span class="tk"><i style="background:#DC9A27;color:#2A1C04">N</i>Tacos tonight <s>&middot; on the list</s></span><span class="tk"><i style="background:#8F631C">P</i>Dog walked &#10003;</span><span class="tk"><i style="background:#D9472B">M</i>Dentist, Thursday 4:00 <s>&middot; Mom</s></span><span class="tk"><i style="background:#7E5582">G</i>Grandma lands at 6 <s>&middot; Dad&rsquo;s got it</s></span><span class="tk"><i style="background:#5E8CA7">T</i>Art club, 3:30 <s>&middot; Mom&rsquo;s got it</s></span><span class="tk"><i style="background:#2F6661">D</i>Soccer pickup, 3:30 <s>&middot; Dad&rsquo;s got it</s></span><span class="tk"><i style="background:#DC9A27;color:#2A1C04">N</i>Tacos tonight <s>&middot; on the list</s></span><span class="tk"><i style="background:#8F631C">P</i>Dog walked &#10003;</span><span class="tk"><i style="background:#D9472B">M</i>Dentist, Thursday 4:00 <s>&middot; Mom</s></span><span class="tk"><i style="background:#7E5582">G</i>Grandma lands at 6 <s>&middot; Dad&rsquo;s got it</s></span><span class="tk"><i style="background:#5E8CA7">T</i>Art club, 3:30 <s>&middot; Mom&rsquo;s got it</s></span></div>
+    <div class="ticker-row b"><span class="tk"><i style="background:#E78A9B;color:#2A1C04">A</i>15 days of reading &#127881;</span><span class="tk"><i style="background:#2F6661">D</i>Trash out &#10003;</span><span class="tk"><i style="background:#D9472B">M</i>Cleaners, Wed 9&ndash;12</span><span class="tk"><i style="background:#DC9A27;color:#2A1C04">N</i>Milk, eggs, tortillas <s>&middot; added</s></span><span class="tk"><i style="background:#7E5582">T</i>Piano, 5:15 <s>&middot; Dad</s></span><span class="tk"><i style="background:#8F631C">P</i>Vet, Saturday 10:00</span><span class="tk"><i style="background:#E78A9B;color:#2A1C04">A</i>15 days of reading &#127881;</span><span class="tk"><i style="background:#2F6661">D</i>Trash out &#10003;</span><span class="tk"><i style="background:#D9472B">M</i>Cleaners, Wed 9&ndash;12</span><span class="tk"><i style="background:#DC9A27;color:#2A1C04">N</i>Milk, eggs, tortillas <s>&middot; added</s></span><span class="tk"><i style="background:#7E5582">T</i>Piano, 5:15 <s>&middot; Dad</s></span><span class="tk"><i style="background:#8F631C">P</i>Vet, Saturday 10:00</span></div>
+  </div>
+</section>
+
+
 <!-- ============ FOUNDER ============ -->
 <section class="founder" aria-labelledby="founder-h">
   <div class="wrap founder-grid">
@@ -1682,7 +1833,7 @@ body.pop-open .sticky{transform:translateY(160%)!important}
       <h2>In their words.</h2>
       <p class="lede">What changes when the plan lives somewhere everyone can see it, from the parents and grandparents using homeroom every day.</p>
     </div>
-    <div class="quotes">
+    <div class="quotes rv-x">
 
       <figure class="quote">
         <div class="pull">&ldquo;It&rsquo;s a game changer, and gives me a new perspective of what my wife carries in her mind.&rdquo;</div>
@@ -1747,7 +1898,7 @@ body.pop-open .sticky{transform:translateY(160%)!important}
       </div>
     </div>
 
-    <div class="after">
+    <div class="after rv-x">
       <div>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#2F6661" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span><b>No password to forget.</b> Sign in with your email and tap the link we send.</span>
@@ -1779,17 +1930,18 @@ body.pop-open .sticky{transform:translateY(160%)!important}
         <p>One subscription covers every person, every phone, every computer, and the kitchen display. It costs less than one drive-thru dinner for the family. Cancel anytime.</p>
       </div>
 
-      <div class="plan">
+      <div class="plan rv-x">
         <div class="toggle" role="group" aria-label="Billing period">
-          <button data-plan="monthly" aria-pressed="true">Monthly</button>
-          <button data-plan="annual" aria-pressed="false">Yearly</button>
+          <button data-plan="annual" aria-pressed="true">Yearly</button>
+          <button data-plan="monthly" aria-pressed="false">Monthly</button>
         </div>
         <div>
-          <!-- Static values match the monthly default, so the card does not
-               flash $99/year for a frame before the script runs. -->
-          <div class="amount"><span class="n" id="amt">$12.99</span><span class="per" id="per">/month</span></div>
+          <!-- Static values match the yearly default, so the card does not
+               flash another price for a frame before the script runs. -->
+          <div class="house-row" aria-hidden="true"><i style="background:#2F6661">D</i><i style="background:#D9472B">M</i><i style="background:#DC9A27;color:#2A1C04">N</i><i style="background:#E78A9B;color:#3B1620">A</i><i style="background:#7E5582">T</i><i style="background:#5E8CA7">G</i><i style="background:#8F631C">P</i><i style="background:#111412">+</i><span>Everyone in the house, one price</span></div>
+          <div class="amount"><span class="n" id="amt">$99</span><span class="per" id="per">/year</span></div>
           <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <span class="save" id="save" style="display:none">Save $56.88 a year</span>
+            <span class="save" id="save">Save $56.88 a year</span>
             <span class="save" style="background:rgba(47,102,97,.12);color:#1F4A46"><span class="js-trial-days">7</span>&nbsp;days free</span>
           </div>
           <div style="margin-top:8px;font-size:14px;color:#5E655F" id="permo"></div>
@@ -1801,7 +1953,7 @@ body.pop-open .sticky{transform:translateY(160%)!important}
           <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#2F6661" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Calendar feeds for Apple and Google Calendar</div>
           <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#2F6661" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No ads, no tracking, and your data downloads any time</div>
         </div>
-        <a class="btn wide js-start" href="https://app.homeroomforfamily.com">Start your free trial</a>
+        <a class="btn wide js-start js-get" data-c="pricing" data-label="Download and start free" href="https://app.homeroomforfamily.com">Start your free trial</a>
         <button class="btn ghost js-share" style="height:auto;justify-content:center">Send this to your partner or co-parent</button>
       </div>
     </div>
@@ -1814,8 +1966,8 @@ body.pop-open .sticky{transform:translateY(160%)!important}
   <div class="wrap">
     <span class="kicker">QUESTIONS</span>
     <h2 style="margin-top:12px">Good to know.</h2>
-    <div class="qa">
-      <details><summary>Does it work on Android?</summary><div class="a">Yes. homeroom works the same on iPhone and Android. On iPhone, download it from the App Store. On Android, install it straight from Chrome and it lives on your home screen like any other app. A household can mix both.</div></details>
+    <div class="qa rv-x">
+      <details><summary>Does it work on Android?</summary><div class="a">Yes. homeroom works the same on iPhone and Android. Download it from the App Store on iPhone or iPad, or from Google Play on Android. Everyone in the house can mix and match.</div></details>
       <details><summary>Do my kids need email addresses or phones?</summary><div class="a">No email and no password. Kids join with the family link and tap their name. Kids without a phone can use the kitchen display, and pre-readers get a printable picture chart.</div></details>
       <details><summary>Does it work for single-parent households?</summary><div class="a">Absolutely. homeroom takes the tracking out of your head so you&rsquo;re not the only place the plan lives. Kids see their own schedule and chores, and a co-parent, grandparent, or sitter can join to see exactly what they&rsquo;re covering. You decide who&rsquo;s in.</div></details>
       <details><summary>Can I use it on my computer at work?</summary><div class="a">Yes. Sign in at app.homeroomforfamily.com in any browser and you&rsquo;ll see the same household as everyone&rsquo;s phones. There&rsquo;s nothing to install.</div></details>
@@ -1831,7 +1983,7 @@ body.pop-open .sticky{transform:translateY(160%)!important}
 </section>
 
 <!-- ============ CLOSING ============ -->
-<section class="closing has-photo">
+<section class="closing has-photo rv-x">
   <img class="closing-img" src="/photos/backyard-2000.webp"
     srcset="/photos/backyard-1000.webp 1000w, /photos/backyard-2000.webp 2000w" sizes="100vw"
     width="2000" height="1133" loading="lazy" decoding="async"
@@ -1841,7 +1993,7 @@ body.pop-open .sticky{transform:translateY(160%)!important}
     <h2 style="margin-top:14px" class="balance">Out of your head. <em>Onto every screen.</em></h2>
     <p>Set up your household tonight. By tomorrow morning, the whole house knows the plan, and you get your evenings back.</p>
     <div class="row">
-      <a class="btn js-start" href="https://app.homeroomforfamily.com">Start your free trial</a>
+      <a class="btn js-start js-get" data-c="closing" data-label="Download homeroom free" href="https://app.homeroomforfamily.com">Start your free trial</a>
       <button class="btn ghost js-share">Send this to your partner or co-parent</button>
     </div>
     <div class="closing-stores">
@@ -1871,6 +2023,9 @@ body.pop-open .sticky{transform:translateY(160%)!important}
       <a href="https://app.homeroomforfamily.com/terms">Terms</a>
       <a href="https://app.homeroomforfamily.com/billing">Billing</a>
       <a href="/support">Support</a>
+      <a href="/recipes.html">Weeknight recipes</a>
+      <a href="/systems.html">Family systems</a>
+      <a href="/shop.html">Shop</a>
       <a href="/press">Press</a>
       <a href="https://instagram.com/homeroomforfamily">Instagram</a>
       <span class="c">&copy; 2026 Homeroom HQ &middot; Homeroom for Family, LLC</span>
@@ -1881,17 +2036,24 @@ body.pop-open .sticky{transform:translateY(160%)!important}
 <!-- ============ POP-UPS ============ -->
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<div class="pop" id="pop" role="status" aria-live="polite" aria-hidden="true">
-  <span class="band" id="pop-band"></span>
-  <button class="x" id="pop-x" aria-label="Close">&#10005;</button>
-  <div class="lab" id="pop-lab"></div>
-  <div class="phd" id="pop-head"></div>
-  <div class="psub" id="pop-sub"></div>
-  <span class="pchip" id="pop-chip"></span>
-  <button class="act" id="pop-act"></button>
-  <a class="more js-start" id="pop-more" href="https://app.homeroomforfamily.com"></a>
-</div>
-<button class="pop-again" id="pop-again" aria-label="Show another moment from a homeroom house" title="More from the homeroom house">&#10024;</button>
+<!-- The helper. See the CSS note: scripted answers that end on the download. -->
+<div class="helper-tease" id="helper-tease" aria-hidden="true">Questions before you download? I&rsquo;ll answer in a sentence.</div>
+<button class="helper-btn" id="helper-btn" aria-expanded="false" aria-controls="helper">
+  <img src="apple-touch-icon.png" alt="" width="38" height="38"><span class="lbl">Questions? Ask here</span>
+</button>
+<section class="helper" id="helper" role="dialog" aria-label="Questions about homeroom" aria-hidden="true">
+  <div class="helper-top">
+    <img src="apple-touch-icon.png" alt="" width="40" height="40">
+    <div><b>homeroom help</b><span>Quick answers before you download</span></div>
+    <button class="x" id="helper-x" aria-label="Close">&#10005;</button>
+  </div>
+  <div class="helper-log" id="helper-log" aria-live="polite"></div>
+  <div class="helper-chips" id="helper-chips"></div>
+  <form class="helper-form" id="helper-form" autocomplete="off">
+    <input id="helper-in" type="text" placeholder="Ask anything about homeroom" aria-label="Your question" maxlength="200">
+    <button type="submit">Ask</button>
+  </form>
+</section>
 
 <!-- The sticky bar is phone only and it used to open the web app. On a phone
      that is the long way round: sign up in a browser, then find the app later.
@@ -1958,11 +2120,13 @@ body.pop-open .sticky{transform:translateY(160%)!important}
      by check.py, which fails if the two TAGS lists drift apart. */
   var TAGS = ['dc-tv','clt-tv','molette','black-business','parenting',
               'threads','creators','swap','press-page','sticky','site','f3',
-              'tiktok'];
+              'tiktok','hero','nav','pricing','closing','band','qr','helper'];
   var MEDIUMS = ['press','paid_social','social','referral','website','email'];
   var MEDIUM_BY_TAG = {
     tiktok: 'paid_social', threads: 'social', creators: 'social',
-    f3: 'referral', sticky: 'website', site: 'website'
+    f3: 'referral', sticky: 'website', site: 'website',
+    hero: 'website', nav: 'website', pricing: 'website', closing: 'website',
+    band: 'website', qr: 'website', helper: 'website'
   };
   var CHRISTMAS_PUSH = ['dc-tv','clt-tv','molette','black-business',
                         'parenting','threads','creators','swap','press-page'];
@@ -2004,6 +2168,33 @@ body.pop-open .sticky{transform:translateY(160%)!important}
     var sg = $('sticky-get');
     if (sg) sg.href = '/get?c=' + encodeURIComponent(c) +
                       (m ? '&m=' + encodeURIComponent(m) : '');
+  }());
+
+  /* ── Download first on phones ─────────────────────────────────
+     On a laptop the main buttons start the trial in the browser, which
+     works there. On a phone the thing to do is install the app: that is
+     where the subscription is bought (Apple and Google billing) and where
+     the family will actually live. So on iPhone, iPad and Android every
+     .js-get button becomes a download button through /get, tagged with
+     where it sits on the page (c=hero, nav, pricing, closing, band), so
+     App Store Connect and the Play Console show which button earned the
+     install. An arriving ?c= tag still wins, as it does for the badges.
+     The browser trial stays one tap away under the hero (.alt-web). */
+  (function downloadFirst() {
+    var ua = navigator.userAgent || '';
+    var phone = /iPhone|iPod|iPad/.test(ua) ||
+                (/Macintosh/.test(ua) && typeof document.ontouchend !== 'undefined') ||
+                (/Android/.test(ua) && !/Windows Phone/.test(ua));
+    if (!phone) return;
+    document.documentElement.classList.add('is-phone');
+    var m = /[?&]c=([^&#]*)/.exec(window.location.search);
+    var arriving = m ? decodeURIComponent(m[1]).toLowerCase().trim() : '';
+    if (TAGS.indexOf(arriving) === -1) arriving = '';
+    all('.js-get').forEach(function (a) {
+      a.classList.remove('js-start');
+      a.href = '/get?c=' + encodeURIComponent(arriving || a.getAttribute('data-c'));
+      a.textContent = a.getAttribute('data-label');
+    });
   }());
 
   // ── Nav shadow, and Pepper walking the page ─────────────
@@ -2055,6 +2246,7 @@ body.pop-open .sticky{transform:translateY(160%)!important}
     });
     var save = CONFIG.monthly * 12 - CONFIG.annual;
     $('amt').textContent = fmt(plan === 'annual' ? CONFIG.annual : CONFIG.monthly);
+    var am = $('amt').parentNode; am.classList.remove('flip'); void am.offsetWidth; am.classList.add('flip');
     $('per').textContent = plan === 'annual' ? '/year' : '/month';
     var s = $('save');
     s.textContent = 'Save ' + fmt(save) + ' a year';
@@ -2063,7 +2255,7 @@ body.pop-open .sticky{transform:translateY(160%)!important}
     // card or nobody finds it. This is the only place that still names the
     // yearly number while monthly is selected.
     $('permo').textContent = plan === 'annual'
-      ? 'For the whole house, billed once a year'
+      ? 'About ' + fmt(Math.round(CONFIG.annual / 12 * 100) / 100) + ' a month for the whole house, billed once a year'
       : 'For the whole house. Or ' + fmt(CONFIG.annual) + ' a year, saving ' + fmt(save) + '.';
     applyTrial(plan);
   }
@@ -2094,9 +2286,10 @@ body.pop-open .sticky{transform:translateY(160%)!important}
   all('.toggle button').forEach(function (b) {
     b.addEventListener('click', function () { setPlan(b.dataset.plan); });
   });
-  // Monthly first. $12.99 is the smaller number to say out loud, and the
-  // yearly saving is one tap away and named on the monthly card.
-  setPlan('monthly');
+  // Yearly first, shown with its monthly equivalent. Most subscription apps
+  // lead with the yearly plan: it is the better deal for a family that stays,
+  // it is paid up front, and families on it stay longer. Monthly is one tap.
+  setPlan('annual');
 
   // The install-tab code lived here until 5 Nov 2026. It rewrote step 4 to
   // say Safari or Chrome depending on the device, for a six-step
@@ -2372,140 +2565,134 @@ body.pop-open .sticky{transform:translateY(160%)!important}
     })();
   }
 
-  // ── Moments from a homeroom house ────────────────────────
-  // The same four cards the old page had. They are the only
-  // animated thing here, and each one is a real feature doing a
-  // real thing, not an ad for one.
-  var dot = function (c, i) { return '<span class="dot" style="background:' + c + '">' + i + '</span>'; };
-  var hi5 = 0;
+  // ── The helper ───────────────────────────────────────────
+  // Every answer is taken from the FAQ and pricing on this page, so the two
+  // can't disagree: change a fact there, change it here. Each answer ends on
+  // the download (phones) or the QR code and browser trial (computers).
+  // Links from here are tagged c=helper so installs it earns are counted.
+  (function helper() {
+    var box = $('helper'), btn = $('helper-btn'), tease = $('helper-tease');
+    var log = $('helper-log'), chips = $('helper-chips');
+    if (!box) return;
+    var ua = navigator.userAgent || '';
+    var phone = document.documentElement.classList.contains('is-phone');
+    var price = fmt(CONFIG.annual) + ' a year (about ' + fmt(Math.round(CONFIG.annual / 12 * 100) / 100)
+      + ' a month) or ' + fmt(CONFIG.monthly) + ' a month';
+    var QA = [
+      { q: 'How much is it?', k: /price|cost|much|pay|\$|month|year|expens|cheap|subscri/,
+        a: 'One plan covers the whole house: ' + price + '. Every person, every phone, the computer and the kitchen display. The first ' + CONFIG.trialDays + ' days are free and you can cancel anytime from Settings.' },
+      { q: 'Does it work for co-parents?', k: /co-?parent|divorc|separat|two house|ex\b|custody|partner|grand|sitter|nanny/,
+        a: 'Yes. Add anyone who helps, from a co-parent to grandparents or a sitter, and send them the invite link. An adult in the house approves every join, and you can remove someone in one tap when they move on.' },
+      { q: 'Do my kids need phones?', k: /kid|child|son|daughter|teen|phone|email|young|toddler/,
+        a: 'No. Kids don’t need an email or a password. They join with the family link and tap their name. Kids without a phone can use the kitchen display, which can be an old tablet.' },
+      { q: 'Is it on Android?', k: /android|google|samsung|pixel|iphone|ipad|apple|ios|computer|laptop|tablet|web/,
+        a: 'Yes. It’s on the App Store for iPhone and iPad and on Google Play for Android, and it works in any browser at app.homeroomforfamily.com. Everyone in the house can mix and match.' },
+      { q: 'How is it different from a shared calendar?', k: /differ|calendar|better|why|instead|already use|compare|vs|versus/,
+        a: 'A calendar shows what’s happening. homeroom shows who’s got it. Every practice, chore, dinner and errand has a name and a color next to it, and meals, groceries and wins live in the same place. Your events still flow into Apple or Google Calendar.' },
+      { q: 'Is our information private?', k: /privac|private|data|safe|secur|track|sell|ads?\b/,
+        a: 'Your household’s data is only visible to your household. No ads, no tracking, and we never sell data. You can download everything from Settings at any time.' },
+      { q: 'How long does setup take?', k: /setup|set up|start|long|minutes|hard|easy|time|onboard/,
+        a: 'About ten minutes. Add the people in your house, give everyone a color, and put this week’s plans in. By tomorrow morning the whole house can see who’s got what.' }
+    ];
+    var asked = [];
 
-  // The action button carries a white label at 15px/600. A member colour
-  // straight from the palette is a fill, not a button colour: dusty blue
-  // measured 3.63:1 and biscuit 4.47:1 behind white. These are the darkened
-  // fills, the same move app/tokens.css makes for the accent buttons. The
-  // band across the top of the card keeps the true member colour, so the
-  // card still reads as that person's.
-  var CARDS = [
-    { band: '#5E8CA7', lab: '🙋 Needs someone',
-      head: 'Theo · art club pickup, 3:30',
-      sub: 'Nobody has claimed it yet. One tap and the whole house knows it’s covered.',
-      chip: dot('#5E8CA7', 'T') + 'Theo · art club',
-      act: 'I’ve got it', color: '#48708F',
-      go: function (b, pop) {
-        b.textContent = '✓ Claimed. Everyone’s phone just updated.';
-        b.classList.add('done');
-        $('pop-chip').innerHTML = dot('#2F6661', 'D') + 'Dani’s got it';
-        burst(pop, ['#5E8CA7', '#2F6661', '#FCFAF4']);
-      } },
-
-    { band: '#7A8B5C', lab: '🎉 New on the wins wall',
-      head: 'Jordan got a 3.87 this term!',
-      sub: 'Posted by Grandma from two states away. High-fives scheduled for dinner.',
-      chip: dot('#7A8B5C', 'J') + 'Jordan · chore streak day 15',
-      act: 'Throw more confetti 🎉', color: '#5F6F47', auto: true,
-      go: function (b, pop) { burst(pop, ALL); } },
-
-    { band: '#D9472B', lab: '🍽 Tonight’s dinner · claimed',
-      head: 'Sheet-pan chicken. Nina’s cooking.',
-      sub: 'She claimed the empty slot herself. Nobody had to ask.',
-      chip: dot('#DC9A27', 'N') + 'Nina · swap: chickpeas for meatless',
-      act: 'Send Nina a high-five 🖐', color: '#C63F22',
-      go: function (b, pop) {
-        hi5++;
-        b.textContent = 'High-five sent 🖐 ×' + hi5
-          + (hi5 > 2 ? '. She’s pretending not to care.' : '');
-        burst(pop, ['#D9472B', '#E78A9B', '#DC9A27']);
-      } },
-
-    { band: '#B5803F', lab: '🐾 Official dog business',
-      head: 'Pepper · vet visit Thu 3:30',
-      sub: 'He will act betrayed. He is fine. Treats are budgeted for after.',
-      chip: dot('#B5803F', '🐾') + 'Ride: Dani · walk covered by Theo',
-      act: 'Mark handled ✓', color: '#8C6230',
-      go: function (b, pop) {
-        b.textContent = 'Handled ✓ The whole house can see it.';
-        b.classList.add('done');
-        burst(pop, ['#B5803F', '#DC9A27', '#FCFAF4']);
-      } }
-  ];
-
-  var pop = $('pop'), popAgain = $('pop-again'), cur = 0;
-
-  function render(i) {
-    var c = CARDS[i];
-    $('pop-band').style.background = c.band;
-    var lab = $('pop-lab'); lab.textContent = c.lab; lab.style.color = c.band;
-    $('pop-head').textContent = c.head;
-    $('pop-sub').textContent = c.sub;
-    $('pop-chip').innerHTML = c.chip;
-    var b = $('pop-act');
-    b.textContent = c.act; b.style.background = c.color; b.classList.remove('done');
-    b.onclick = function () { if (!b.classList.contains('done')) c.go(b, pop); };
-    var more = $('pop-more');
-    more.textContent = 'Try homeroom free for ' + CONFIG.trialDays + ' days →';
-    more.href = CONFIG.appUrl;
-  }
-
-  function showCard(i) {
-    cur = i; render(i);
-    pop.classList.add('show');
-    pop.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('pop-open');
-    popAgain.style.display = 'none';
-    if (CARDS[i].auto) setTimeout(function () { burst(pop, ALL); }, 450);
-  }
-
-  function hidePop() {
-    pop.classList.remove('show');
-    pop.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('pop-open');
-    popAgain.style.display = 'block';
-  }
-
-  $('pop-x').addEventListener('click', hidePop);
-  popAgain.addEventListener('click', function () { showCard((cur + 1) % CARDS.length); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && pop.classList.contains('show')) hidePop();
-  });
-
-  var popShown = false;
-  function firstPop() {
-    if (popShown) return;
-    // Never over the screenshot strip. That section is made entirely of
-    // things to look at, and a floating card on top of it hides the one
-    // thing it exists to show. Checked here rather than only at the
-    // trigger, because the slow-reader timer below can fire at any scroll
-    // position.
-    var shots = document.querySelector('.shots');
-    if (shots) {
-      var r = shots.getBoundingClientRect();
-      if (r.top < window.innerHeight && r.bottom > 0) {
-        setTimeout(firstPop, 1200);
-        return;
+    function el(cls, html) { var d = document.createElement('div'); d.className = 'hm ' + cls; d.innerHTML = html; return d; }
+    function esc(t) { return t.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function scroll() { log.scrollTop = log.scrollHeight; }
+    function cta() {
+      if (phone) {
+        var label = /iPhone|iPod|iPad/.test(ua) || /Macintosh/.test(ua) ? 'Download for iPhone, free' : 'Download for Android, free';
+        if (/Android/.test(ua)) label = 'Download for Android, free';
+        return '<a class="hm-cta" href="/get?c=helper">' + label + '</a>';
       }
+      return '<span class="hm-qr"><img src="qr-get.svg" alt="QR code that opens the homeroom download">'
+        + 'Point your phone’s camera here to download it.</span>'
+        + '<a class="hm-alt" href="' + CONFIG.appUrl + '">Or start free in your browser</a>';
     }
-    popShown = true;
-    showCard(0);
-  }
+    function say(html, withCta) {
+      var t = el('bot typing', '<i></i><i></i><i></i>');
+      log.appendChild(t); scroll();
+      setTimeout(function () {
+        t.remove();
+        log.appendChild(el('bot', html + (withCta ? cta() : ''))); scroll();
+      }, reduceMotion ? 0 : 650);
+    }
+    function renderChips() {
+      chips.innerHTML = '';
+      QA.forEach(function (x, i) {
+        if (asked.indexOf(i) !== -1) return;
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = x.q;
+        b.addEventListener('click', function () { ask(x.q, i); });
+        chips.appendChild(b);
+      });
+    }
+    function ask(text, idx) {
+      log.appendChild(el('me', esc(text))); scroll();
+      if (idx === undefined) {
+        var low = text.toLowerCase();
+        for (var i = 0; i < QA.length; i++) if (QA[i].k.test(low)) { idx = i; break; }
+      }
+      if (idx === undefined) {
+        say('Good question. I don’t have a quick answer for that one, but a real person does: email '
+          + '<a href="mailto:support@homeroomforfamily.com">support@homeroomforfamily.com</a>. Or try one of the questions below.', false);
+      } else {
+        if (asked.indexOf(idx) === -1) asked.push(idx);
+        say(esc(QA[idx].a), true);
+      }
+      renderChips();
+    }
+    var greeted = false;
+    function open() {
+      box.classList.add('open'); box.setAttribute('aria-hidden', 'false');
+      btn.setAttribute('aria-expanded', 'true'); btn.classList.remove('show');
+      tease.classList.remove('show'); document.body.classList.add('helper-open');
+      if (!greeted) {
+        greeted = true;
+        say('Hi! Ask me anything about homeroom, or tap a question below. Every answer is a sentence or two.', false);
+        renderChips();
+      }
+      if (!phone) setTimeout(function () { $('helper-in').focus(); }, 300);
+    }
+    function close() {
+      box.classList.remove('open'); box.setAttribute('aria-hidden', 'true');
+      btn.setAttribute('aria-expanded', 'false'); btn.classList.add('show');
+      document.body.classList.remove('helper-open');
+    }
+    btn.addEventListener('click', open);
+    tease.addEventListener('click', open);
+    $('helper-x').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
+    $('helper-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = $('helper-in').value.trim(); if (!v) return;
+      $('helper-in').value = ''; ask(v.slice(0, 200));
+    });
 
-  // Once the FOUNDER section has scrolled past, or after a while if someone
-  // is reading slowly. Never on arrival: a card over the headline is the
-  // thing everyone hates.
-  //
-  // This used to watch `.stage`, the hero, which fired the card about 900ms
-  // into the scroll. That was correct until the screenshot strip was added
-  // immediately above the founder quote: the card then landed squarely on
-  // the first screenshot every time. Anchoring it after the strip moves the
-  // card to where there is prose underneath it rather than product.
-  var stage = document.querySelector('.stage');
-  var popAnchor = document.querySelector('.founder') || stage;
-  if ('IntersectionObserver' in window && popAnchor) {
-    new IntersectionObserver(function (es) {
-      var e = es[0];
-      if (!e.isIntersecting && e.boundingClientRect.top < 0) setTimeout(firstPop, 900);
-    }).observe(popAnchor);
-  }
-  setTimeout(firstPop, 25000);
+    // The button appears once the visitor is past the first screen. The
+    // one-line teaser appears once, after the founder section, or after 25
+    // seconds of reading, and never over the screenshot strip.
+    var shown = false, teased = false;
+    function showBtn() { if (!shown) { shown = true; btn.classList.add('show'); } }
+    addEventListener('scroll', function () { if (scrollY > innerHeight * .9) showBtn(); }, { passive: true });
+    function tryTease() {
+      if (teased || box.classList.contains('open')) return;
+      var shots = document.querySelector('.shots');
+      if (shots) {
+        var r = shots.getBoundingClientRect();
+        if (r.top < innerHeight && r.bottom > 0) { setTimeout(tryTease, 1500); return; }
+      }
+      teased = true; showBtn(); tease.classList.add('show');
+      setTimeout(function () { tease.classList.remove('show'); }, 9000);
+    }
+    var anchor = document.querySelector('.founder');
+    if ('IntersectionObserver' in window && anchor) {
+      new IntersectionObserver(function (es) {
+        var e = es[0];
+        if (!e.isIntersecting && e.boundingClientRect.top < 0) setTimeout(tryTease, 900);
+      }).observe(anchor);
+    }
+    setTimeout(tryTease, 25000);
+  }());
 
   // ── Mobile sticky CTA ────────────────────────────────────
   // Name the store before the tap. "Download for iPhone" asks for less
@@ -2555,7 +2742,7 @@ body.pop-open .sticky{transform:translateY(160%)!important}
 
   // Reveal once. Cheap, and the only thing that runs with reduced motion,
   // because there the CSS already shows everything in place.
-  var reveals = all('.rv, .stage.rise');
+  var reveals = all('.rv, .rv-x, .stage.rise');
   if (!('IntersectionObserver' in window) || reduce) {
     reveals.forEach(function (e) { e.classList.add('in'); });
   } else {
@@ -2575,6 +2762,8 @@ body.pop-open .sticky{transform:translateY(160%)!important}
   var story = document.getElementById('story');
   var thoughts = all('#thoughts li');
   var photos = all('.m-photo img');
+  var iart = document.querySelector('.install-art');
+  var cimg = document.querySelector('.closing-img');
 
   // Her words light up as you read down the page. Split once into word
   // spans; the text node content is unchanged, so screen readers and copy
@@ -2636,6 +2825,15 @@ body.pop-open .sticky{transform:translateY(160%)!important}
     if (fphoto) {
       var fr = fphoto.getBoundingClientRect();
       fphoto.style.setProperty('--fz', clamp((vh - fr.top) / (vh + fr.height)).toFixed(3));
+    }
+
+    if (iart) {
+      var ir = iart.getBoundingClientRect();
+      if (ir.top < vh && ir.bottom > 0) iart.style.setProperty('--ia', ease(clamp((vh - ir.top) / (vh * .7))).toFixed(3));
+    }
+    if (cimg) {
+      var cr = cimg.parentNode.getBoundingClientRect();
+      if (cr.top < vh && cr.bottom > 0) cimg.style.setProperty('--cz', clamp((vh - cr.top) / (vh + cr.height)).toFixed(3));
     }
 
     photos.forEach(function (img) {
