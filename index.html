@@ -940,6 +940,46 @@ body.pop-open .sticky{transform:translateY(160%)!important}
   .m-k{font-size:11px}
 }
 
+/* ---------- founder ----------
+   Was a centred quote with a small stacked headshot, and next to the new
+   photo sections it read as a template. Now it is built like the rest of
+   the page: a large portrait card in the mosaic's radius with her name on a
+   glass tag, and her words, unchanged, lit word by word as you scroll the
+   way the eye actually reads them. Reduced motion: fully lit. */
+.founder{padding:clamp(90px,11vw,160px) 0;background:var(--paper)}
+.founder-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+  gap:clamp(36px,6vw,96px);align-items:center;max-width:1200px}
+.founder-photo{position:relative;margin:0;border-radius:clamp(24px,2.4vw,34px);overflow:hidden;
+  aspect-ratio:4/5;background:#EEF0F4;box-shadow:0 40px 80px -40px rgba(17,20,18,.45)}
+.founder-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;
+  transform:scale(calc(1.08 - var(--fz,0) * .08));transition:transform .2s linear}
+.founder-tag{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;gap:14px;
+  padding:14px 18px;border-radius:20px;background:rgba(255,255,255,.78);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+.founder-tag b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.founder-tag small{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
+.founder-dots{flex:none;width:40px;height:40px;border-radius:50%;
+  background:conic-gradient(#2F6661 0 12.5%,#D9472B 0 25%,#DC9A27 0 37.5%,#E78A9B 0 50%,#7A8B5C 0 62.5%,#5E8CA7 0 75%,#9B6B9E 0 87.5%,#B5803F 0)!important;
+  -webkit-mask:radial-gradient(circle,transparent 11px,#000 12px);mask:radial-gradient(circle,transparent 11px,#000 12px)}
+.founder-words{position:relative}
+.founder-words .kicker{color:var(--teal)}
+.founder-mark{display:block;height:.5em;margin-top:18px;font-size:clamp(110px,11vw,160px);line-height:1;
+  font-weight:600;color:var(--action);letter-spacing:-.05em}
+.founder-quote{margin-top:clamp(14px,1.6vw,22px);font-size:clamp(27px,3.15vw,46px);line-height:1.14;
+  font-weight:500;letter-spacing:-.035em;color:var(--ink);text-wrap:pretty}
+.founder-quote .hl{color:var(--action)}
+.founder-quote .w{opacity:var(--o,1);transition:opacity .25s linear}
+.founder-sign{margin-top:clamp(26px,3vw,38px);display:flex;align-items:center;gap:14px;
+  font-size:15px;font-weight:600;color:var(--muted);letter-spacing:.01em}
+.founder-rule{display:block;width:72px;height:6px;border-radius:999px}
+@media (max-width:860px){
+  .founder-grid{grid-template-columns:1fr}
+  .founder-photo{max-width:440px;width:100%;margin:0 auto}
+  .founder-sign{display:none}
+}
+@media (prefers-reduced-motion:reduce){.founder-quote .w{opacity:1!important}.founder-photo img{transform:none}}
+
 /* ---------- closing over the backyard ---------- */
 .closing.has-photo{position:relative;overflow:hidden;text-align:left;
   min-height:min(96vh,900px);display:flex;align-items:flex-end;padding-bottom:clamp(48px,6vw,80px)}
@@ -1579,19 +1619,21 @@ body.pop-open .sticky{transform:translateY(160%)!important}
 </section>
 
 <!-- ============ FOUNDER ============ -->
-<section class="founder">
-  <div class="wrap">
-    <div class="inner">
-      <span class="kicker">BUILT BY A MOM, FOR THE WHOLE HOUSE</span>
-      <blockquote class="balance">&ldquo;Managing a family is real work, particularly when one person carries the mental load. I build systems for enterprises, and I used the same principles to build a system for our home. It&rsquo;s made all the difference now that we all have visibility and input into the family load.&rdquo;</blockquote>
-      <div class="byline">
-        <span class="shot"><img src="/endia-round.jpg" width="512" height="512"
-          loading="lazy" decoding="async" alt="Endia Leonard, founder of homeroom"></span>
-        <span>
-          <span style="display:block;font-size:17px;font-weight:600">Endia Leonard</span>
-          <span style="display:block;font-size:14.5px;color:#676E66;margin-top:2px">Founder, homeroom</span>
-        </span>
-      </div>
+<section class="founder" aria-labelledby="founder-h">
+  <div class="wrap founder-grid">
+    <figure class="founder-photo rv">
+      <img src="/photos/endia-founder.webp" width="960" height="1200" loading="lazy" decoding="async"
+        alt="Endia Leonard, founder of homeroom, smiling in a white shirt">
+      <figcaption class="founder-tag">
+        <span class="founder-dots spectrum" aria-hidden="true"></span>
+        <span><b>Endia Leonard</b><small>Founder, homeroom</small></span>
+      </figcaption>
+    </figure>
+    <div class="founder-words">
+      <span class="kicker" id="founder-h">BUILT BY A MOM, FOR THE WHOLE HOUSE</span>
+      <span class="founder-mark" aria-hidden="true">&ldquo;</span>
+      <blockquote class="founder-quote" id="founderQuote">Managing a family is real work, particularly when one person carries <span class="hl">the mental load.</span> I build systems for enterprises, and I used the same principles to build a system for our home. It&rsquo;s made all the difference now that we all have <span class="hl">visibility and input</span> into the family load.&rdquo;</blockquote>
+      <p class="founder-sign"><span class="founder-rule spectrum" aria-hidden="true"></span>Endia Leonard &middot; Founder</p>
     </div>
   </div>
 </section>
@@ -2601,6 +2643,29 @@ body.pop-open .sticky{transform:translateY(160%)!important}
   var story = document.getElementById('story');
   var thoughts = all('#thoughts li');
   var photos = all('.m-photo img');
+
+  // Her words light up as you read down the page. Split once into word
+  // spans; the text node content is unchanged, so screen readers and copy
+  // paste get the plain quote.
+  var fq = document.getElementById('founderQuote');
+  var fphoto = document.querySelector('.founder-photo');
+  var words = [];
+  if (fq) {
+    (function split(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (t) {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+            var w = document.createElement('span'); w.className = 'w'; w.textContent = t;
+            frag.appendChild(w); words.push(w);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1) split(n);
+      });
+    })(fq);
+  }
   var ticking = false;
 
   function frame() {
@@ -2623,6 +2688,22 @@ body.pop-open .sticky{transform:translateY(160%)!important}
       });
       // ...then the photo comes up out of the dark.
       story.style.setProperty('--k', ease(clamp((p - .62) / .28)).toFixed(4));
+    }
+
+    if (words.length) {
+      // Each word lights as it rises past 80% of the window, so the quote
+      // reads in at the pace of scrolling on a phone as well as a laptop.
+      var q = fq.getBoundingClientRect();
+      if (q.bottom > -50 && q.top < vh + 50) {
+        words.forEach(function (w) {
+          var y = w.getBoundingClientRect().top;
+          w.style.setProperty('--o', (.18 + .82 * clamp((vh * .8 - y) / (vh * .18))).toFixed(3));
+        });
+      }
+    }
+    if (fphoto) {
+      var fr = fphoto.getBoundingClientRect();
+      fphoto.style.setProperty('--fz', clamp((vh - fr.top) / (vh + fr.height)).toFixed(3));
     }
 
     photos.forEach(function (img) {
