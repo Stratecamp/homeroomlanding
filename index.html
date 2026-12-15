@@ -742,6 +742,10 @@ footer{background:var(--paper);padding:48px 0 56px;border-top:1px solid var(--li
 .hm a.hm-cta{display:flex;align-items:center;justify-content:center;margin-top:10px;height:42px;border-radius:999px;
   background:var(--action);color:#fff;font-weight:600;text-decoration:none;font-size:15px}
 .hm a.hm-cta:hover{filter:brightness(1.07);color:#fff}
+.hm .hm-list{display:flex;flex-direction:column;gap:6px;margin:10px 0 12px}
+.hm .hm-list button{text-align:left;border:1px solid var(--line-3);background:var(--paper);color:var(--teal);border-radius:12px;
+  padding:9px 12px;font:500 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.hm .hm-list button:hover{border-color:var(--teal);background:#fff}
 .hm .hm-alt{display:block;margin-top:8px;text-align:center;font-size:13px;color:var(--teal)}
 .hm .hm-qr{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:13px;color:var(--muted)}
 .hm .hm-qr img{width:72px;height:72px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:12px}
@@ -750,7 +754,8 @@ footer{background:var(--paper);padding:48px 0 56px;border-top:1px solid var(--li
 .hm.typing i:nth-child(2){animation-delay:.15s}.hm.typing i:nth-child(3){animation-delay:.3s}
 @keyframes hmIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes hmDot{0%,80%,100%{opacity:.35}40%{opacity:1}}
-.helper-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+.helper-chips{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;gap:8px;padding:4px 16px 12px}
+.helper-chips button{flex:none;white-space:nowrap}
 .helper-chips button{border:1px solid var(--line-3);background:#fff;color:var(--ink);border-radius:999px;
   padding:8px 13px;font:500 14px/1.2 inherit;font-family:inherit;cursor:pointer;text-align:left}
 .helper-chips button:hover{border-color:var(--teal);color:var(--teal)}
@@ -2581,6 +2586,10 @@ html.is-phone .alt-web{display:block}
     var QA = [
       { q: 'How much is it?', k: /price|cost|much|pay|\$|month|year|expens|cheap|subscri/,
         a: 'One plan covers the whole house: ' + price + '. Every person, every phone, the computer and the kitchen display. The first ' + CONFIG.trialDays + ' days are free and you can cancel anytime from Settings.' },
+      { q: 'How many people can join?', k: /people|person|member|how many|big family|large family|blended|\b\d+\b|everyone|whole family|seats?\b/,
+        a: 'Everyone who lives in your house is covered by the one plan, pets included, and each person gets their own color. Grandparents, a co-parent or a sitter can join too. Nobody else pays.' },
+      { q: 'What can I keep in it?', k: /meal|dinner|recipe|food|grocer|shopping|list|chore|task|todo|to-do|clean|service|appointment|event|schedule|add|track|feature|wins?\b|celebrat/,
+        a: 'The family calendar, chores with timers, a weekly meal plan, the grocery list, services like the cleaners or grocery delivery, and wins worth celebrating. Everything has a name and a color next to it, so everyone knows who\u2019s got it.' },
       { q: 'Does it work for co-parents?', k: /co-?parent|divorc|separat|two house|ex\b|custody|partner|grand|sitter|nanny/,
         a: 'Yes. Add anyone who helps, from a co-parent to grandparents or a sitter, and send them the invite link. An adult in the house approves every join, and you can remove someone in one tap when they move on.' },
       { q: 'Do my kids need phones?', k: /kid|child|son|daughter|teen|phone|email|young|toddler/,
@@ -2617,10 +2626,13 @@ html.is-phone .alt-web{display:block}
         log.appendChild(el('bot', html + (withCta ? cta() : ''))); scroll();
       }, reduceMotion ? 0 : 650);
     }
+    log.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.hm-list button');
+      if (b) ask(QA[+b.getAttribute('data-i')].q, +b.getAttribute('data-i'));
+    });
     function renderChips() {
       chips.innerHTML = '';
       QA.forEach(function (x, i) {
-        if (asked.indexOf(i) !== -1) return;
         var b = document.createElement('button'); b.type = 'button'; b.textContent = x.q;
         b.addEventListener('click', function () { ask(x.q, i); });
         chips.appendChild(b);
@@ -2633,8 +2645,14 @@ html.is-phone .alt-web{display:block}
         for (var i = 0; i < QA.length; i++) if (QA[i].k.test(low)) { idx = i; break; }
       }
       if (idx === undefined) {
-        say('Good question. I don’t have a quick answer for that one, but a real person does: email '
-          + '<a href="mailto:support@homeroomforfamily.com">support@homeroomforfamily.com</a>. Or try one of the questions below.', false);
+        // Never a dead end: list every question there is an answer for,
+        // as buttons, right in the reply. Then a real person for the rest.
+        say('I don\u2019t have an answer for that one yet. Here\u2019s what I can answer:'
+          + '<span class="hm-list">' + QA.map(function (x, i) {
+              return '<button type="button" data-i="' + i + '">' + esc(x.q) + '</button>';
+            }).join('') + '</span>'
+          + 'For anything else, a real person replies at '
+          + '<a href="mailto:support@homeroomforfamily.com">support@homeroomforfamily.com</a>.', false);
       } else {
         if (asked.indexOf(idx) === -1) asked.push(idx);
         say(esc(QA[idx].a), true);
